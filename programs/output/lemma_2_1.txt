@@ -1,0 +1,1 @@
+cases 1599 largest error of the formulas 2.14e-57 smallest entry (scaled) 0.0 smallest divided difference -4.08e-61

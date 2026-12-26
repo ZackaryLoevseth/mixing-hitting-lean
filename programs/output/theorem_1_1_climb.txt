@@ -1,0 +1,4 @@
+n=3 x=1.2 seed=1 evals=66760 bound=0.308441041 best s=0.308434925 best dbar=0.308433222 largest excess=-6.12e-6
+n=4 x=0.9 seed=1 evals=30430 bound=0.493624491 best s=0.493602353 best dbar=0.493455883 largest excess=-2.21e-5
+n=4 x=1.12 seed=1 evals=27342 bound=0.347519319 best s=0.347428065 best dbar=0.344888665 largest excess=-9.13e-5
+n=5 x=1.0879981719505854 seed=1 evals=16702 bound=0.367879441 best s=0.367858134 best dbar=0.367794542 largest excess=-2.13e-5

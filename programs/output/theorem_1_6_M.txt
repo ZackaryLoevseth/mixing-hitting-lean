@@ -1,0 +1,8 @@
+n 2 chains 169642 (each ratio is scaled so that the claim is <= 1)
+    t2/T 1.000000  tau1^(2)/T 1.000000  tau1^(4)/T 1.000000  tau1^(5)/T 1.000000  t2/tau0 1.000000  tau1^(2)/tau0 1.000000  tau1^(4)/tau0 1.000000  tau1^(5)/tau0 1.000000  d(M/2)2e^.5 1.000000  d(M ln2)*4 1.000000  d(2M)2e^2 0.999998  T/(2h) 0.999999  T/(4M) 0.999999
+n 3 chains 94591 (each ratio is scaled so that the claim is <= 1)
+    t2/T 1.000000  tau1^(2)/T 1.000000  tau1^(4)/T 1.000000  tau1^(5)/T 1.000000  t2/tau0 1.000000  tau1^(2)/tau0 1.000000  tau1^(4)/tau0 1.000000  tau1^(5)/tau0 1.000000  d(M/2)2e^.5 1.000000  d(M ln2)*4 0.999991  d(2M)2e^2 0.999928  T/(2h) 0.999999  T/(4M) 0.999998
+n 4 chains 53314 (each ratio is scaled so that the claim is <= 1)
+    t2/T 0.999991  tau1^(2)/T 0.999999  tau1^(4)/T 0.999995  tau1^(5)/T 0.999995  t2/tau0 1.000000  tau1^(2)/tau0 1.000000  tau1^(4)/tau0 1.000000  tau1^(5)/tau0 1.000000  d(M/2)2e^.5 1.000000  d(M ln2)*4 0.999836  d(2M)2e^2 0.998732  T/(2h) 0.999999  T/(4M) 0.999927
+n 5 chains 28195 (each ratio is scaled so that the claim is <= 1)
+    t2/T 0.998870  tau1^(2)/T 0.999877  tau1^(4)/T 0.999299  tau1^(5)/T 0.999299  t2/tau0 0.999996  tau1^(2)/tau0 0.999997  tau1^(4)/tau0 0.999997  tau1^(5)/tau0 0.999997  d(M/2)2e^.5 0.999908  d(M ln2)*4 0.996902  d(2M)2e^2 0.976801  T/(2h) 1.000000  T/(4M) 0.992053

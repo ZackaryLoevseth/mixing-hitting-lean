@@ -1,0 +1,4 @@
+seed 1 cases 302 bad 0 [] errors: dT 2.35e-22  u' 2.41e-38  var 3.88e-37  var at mode 1.54e-15
+seed 2 cases 309 bad 0 [] errors: dT 2.16e-21  u' 7.42e-38  var 1.33e-34  var at mode 7.81e-15
+seed 3 cases 335 bad 0 [] errors: dT 1.04e-22  u' 1.42e-38  var 2.99e-33  var at mode 5.47e-14
+seed 4 cases 291 bad 0 [] errors: dT 6.35e-22  u' 2.21e-38  var 6.8e-38  var at mode 4.54e-15

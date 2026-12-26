@@ -1,0 +1,154 @@
+theorem Final.lemma_5_1 : Mixing.Lemma_5_1 := _
+
+theorem Final.theorem_1_1 : Mixing.Theorem_1_1 := _
+
+theorem Final.theorem_1_2 : Mixing.Theorem_1_2 := _
+
+theorem Final.corollary_1_3 : Mixing.Corollary_1_3 := _
+
+theorem Final.theorem_1_4 : Mixing.Theorem_1_4 := _
+
+theorem Final.theorem_1_5 : Mixing.Theorem_1_5 := _
+
+theorem Final.theorem_1_6 : Mixing.Theorem_1_6 := _
+
+theorem Final.two_states : Mixing.TwoStateFormula := _
+
+theorem Final.equality_two : Mixing.EqualityTwo := _
+
+theorem Final.theorem_1_7 : Mixing.Theorem_1_7 := _
+
+theorem Final.corollary_1_8 : Mixing.Corollary_1_8 := _
+
+theorem Final.proposition_7_1 : Mixing.Proposition_7_1 := _
+
+theorem Final.kemeny_identity : Mixing.KemenyIdentity := _
+
+theorem Final.erlang_formula : Mixing.ErlangFormula := _
+
+theorem Final.gamma_spec : Mixing.GammaSpec := _
+
+theorem Final.process_law : Mixing.Semigroup_process_law := _
+
+theorem Final.second_5_1 : SecondReading.Lemma_5_1 := _
+
+theorem Final.second_1_1 : SecondReading.Theorem_1_1 := _
+
+theorem Final.second_1_2 : SecondReading.Theorem_1_2 := _
+
+theorem Final.second_1_3 : SecondReading.Corollary_1_3 := _
+
+theorem Final.second_1_4 : SecondReading.Theorem_1_4 := _
+
+theorem Final.second_1_5 : SecondReading.Theorem_1_5 := _
+
+theorem Final.second_1_6 : SecondReading.Theorem_1_6 := _
+
+theorem Final.second_two : SecondReading.Two_state_formulas := _
+
+theorem Final.second_equality : SecondReading.Equality_two_states := _
+
+theorem Final.second_1_7 : SecondReading.Theorem_1_7 := _
+
+theorem Final.second_1_8 : SecondReading.Corollary_1_8 := _
+
+theorem Final.second_7_1 : SecondReading.Proposition_7_1 := _
+
+theorem Final.second_process : SecondReading.Semigroup_process_law := _
+
+theorem MicchelliWilloughby.micchelli_willoughby.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixing.MicchelliWilloughby.1749104637._hygCtx._hyg.6 : Fintype V]
+    [inst._@.Mixing.MicchelliWilloughby.1749104637._hygCtx._hyg.9 : DecidableEq V] {A : Matrix V V Real},
+  Matrix.IsSymm A → (forall (x y : V), LE.le (OfNat.ofNat 0) (A x y)) → (forall {θ :
+      Fin (Fintype.card V) → Real},
+  Monotone θ → Eq (Matrix.charpoly A)
+      (Finset.prod Finset.univ
+        (fun (i : Fin (Fintype.card V)) => HSub.hSub Polynomial.X (DFunLike.coe Polynomial.C (θ i)))) →
+  (forall (k : Nat) (hk : LE.le k (Fintype.card V)) (x y : V),
+  LE.le (OfNat.ofNat 0)
+    (List.prod (List.ofFn (fun (i : Fin k) => HSub.hSub A (HSMul.hSMul (θ (Fin.castLE _ i)) (OfNat.ofNat 1)))) x
+      y))) :=
+  _
+
+theorem Mixing.AHT.abbe_huang_telatar (s : Finset Nat) (a : Nat → Real)
+  (ha : (forall (i : Nat), Membership.mem s i → LE.le (OfNat.ofNat 0) (a i)))
+  (hs : Eq (Finset.sum s (fun (a._@._internal._hyg.0 : Nat) => a a._@._internal._hyg.0)) (OfNat.ofNat 1)) (x : Real)
+  (hx : LT.lt (OfNat.ofNat 0) x) :
+  Exists
+    (fun (k : Nat) =>
+    And (LE.le (OfNat.ofNat 1) k)
+      (And (LE.le k (Finset.card s))
+        (LE.le
+          (MeasureTheory.Measure.real Mixing.exponentials
+            (Set.ofPred
+              (fun («ω» : Nat → Real) => LT.lt x (Finset.sum s (fun (x : Nat) => HMul.hMul (a x) («ω» x))))))
+          (Mixing.S k x)))) :=
+  _
+
+theorem Mixing.AHT.lemma_2_4 :
+  forall {s : Finset Nat} {a : Nat → Real},
+  LE.le (OfNat.ofNat 2) (Finset.card s) → (forall (i : Nat), Membership.mem s i → LT.lt (OfNat.ofNat 0) (a i)) →
+  Exists
+    (fun (v : Real → Real) =>
+    And (Differentiable Real v)
+      (And (Eq (v (OfNat.ofNat 0)) (OfNat.ofNat 0))
+        (And
+          (forall (t : Real),
+          LT.lt (OfNat.ofNat 0) t → And (HasDerivAt (Mixing.AHT.F s a) (v t) t) (LE.le (OfNat.ofNat 0) (v t)))
+          (And
+            (forall (l r : Real),
+            LE.le (OfNat.ofNat 0) l → LE.le l r → Eq
+              (intervalIntegral (fun (x : Real) => v x) l r MeasureTheory.MeasureSpace.volume)
+              (MeasureTheory.Measure.real Mixing.exponentials
+                (Set.ofPred
+                  (fun («ω» : Nat → Real) =>
+                  And (LT.lt l (Mixing.AHT.total s a «ω»)) (LE.le (Mixing.AHT.total s a «ω») r)))))
+            (Exists
+              (fun (m : Real) =>
+              And (LT.lt (OfNat.ofNat 0) m)
+                (And (Eq (deriv v m) (OfNat.ofNat 0))
+                  (And (forall (x : Real), LT.lt (OfNat.ofNat 0) x → LT.lt x m → LT.lt (OfNat.ofNat 0) (deriv v x))
+                    (forall (x : Real), LT.lt m x → LT.lt (deriv v x) (OfNat.ofNat 0)))))))))) :=
+  _
+
+theorem Mixing.AHT.mixed_bound (n : Nat) :
+  forall {x a : Real},
+  LT.lt (OfNat.ofNat 0) x → LT.lt (OfNat.ofNat 0) a → LT.lt a (Mixing.AHT.last n) → LE.le
+    (Mixing.AHT.mixed (HAdd.hAdd n (OfNat.ofNat 1)) a x)
+    (Max.max (Mixing.S (HAdd.hAdd n (OfNat.ofNat 1)) x) (Mixing.S (HAdd.hAdd n (OfNat.ofNat 2)) x)) :=
+  _
+
+theorem Mixing.AHT.S_increase (n : Nat) :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → LE.le x (OfNat.ofNat 1) → LT.lt (Mixing.S (HAdd.hAdd n (OfNat.ofNat 1)) x)
+    (Mixing.S (HAdd.hAdd n (OfNat.ofNat 2)) x) :=
+  _
+
+theorem Mixing.AHT.S_decrease (n : Nat) :
+  forall {x : Real},
+  LT.lt (HAdd.hAdd (OfNat.ofNat 1) (Mixing.AHT.last n)) x → LT.lt (Mixing.S (HAdd.hAdd n (OfNat.ofNat 2)) x)
+    (Mixing.S (HAdd.hAdd n (OfNat.ofNat 1)) x) :=
+  _
+
+theorem Mixing.sep_lower_path :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → LT.lt x (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → Exists
+    (fun (C : Mixing.Chain) =>
+    And (Eq (Mixing.Chain.n C) (OfNat.ofNat 3))
+      (And (Eq (Mixing.Chain.T C) (OfNat.ofNat 1))
+        (LE.le
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (Real.exp (OfNat.ofNat 1))) x))
+            (HSub.hSub (OfNat.ofNat 1)
+              (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 4) x))
+                (Real.exp
+                  (HDiv.hDiv (HMul.hMul (Neg.neg (OfNat.ofNat 4)) x)
+                    (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 4) x)))))))
+          (Mixing.Chain.sep C (HMul.hMul x (Mixing.Chain.T C)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

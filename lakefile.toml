@@ -1,0 +1,27 @@
+name = "Mixing"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Mixing"]
+
+allowNonModules = true # these files use plain `import Mathlib`; keeps the build log short
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false # no copyright header needed here
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "Mixing"
+
+# our earlier package, unchanged, in the folder `coalescence`; its style remarks are switched off
+[[lean_lib]]
+name = "Coal"
+srcDir = "coalescence"
+leanOptions = { weak.linter.mathlibStandardSet = false, linter.all = false }

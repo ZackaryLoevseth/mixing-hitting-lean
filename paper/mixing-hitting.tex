@@ -1,0 +1,1279 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Best constants between mixing times and hitting times of reversible Markov chains},
+ pdfauthor={Zackary Loevseth}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\bar d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\title{Best constants between mixing times and hitting times\\ of reversible Markov chains}
+\author{Zackary Loevseth\\[2pt]
+\small Independent researcher, Los Angeles, CA, USA}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We find the best constants in inequalities that bound the mixing times of finite
+reversible Markov chains, at the usual levels, by mean hitting times: by the largest mean
+hitting time $h$, by the largest mean hitting time from a stationary start, and by the largest
+mean commute time.  Chains with two states are extremal from a certain time on, which we
+determine for the total variation distance to equilibrium.  For example, this distance is at
+most $\frac14$ from time $0.3548\ldots\,h$ on, and no smaller constant will do.  Rounded up to
+integers, these bounds also hold for lazy chains in discrete time, for which the textbook bound
+is $2h+1$.  We also treat Kemeny's constant $\tau_0$, the mean
+time to hit a target drawn from the stationary distribution.  Aldous and Fill proved that the
+variation threshold $\tau_1$ is at most $66\,\tau_0$ and asked whether $\tau_1\le\tau_0$.
+Shmalo showed that this is false and that the best constant is at least
+$t_4/4=1.0879\ldots$, where $t_4$ is the number that a sum of four independent standard
+exponential variables exceeds with probability $1/e$.  V\'azquez Velasco proved that $t_4/4$ is
+the best constant, and found the suprema of the total variation distance to equilibrium and of
+the separation at time $x\tau_0$ over all chains with $n$ states, for all $x$ and $n$.  We
+found these results independently and give a self-contained proof.  The theorems for continuous
+time have also been proved in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+Let $Q$ be the generator of an irreducible continuous-time Markov chain on a
+finite set $V$ with $n\ge2$ states, and let it be reversible with respect to its
+stationary distribution $\pi$, that is, $\pi_xQ(x,y)=\pi_yQ(y,x)$.  Write
+$P_t=e^{tQ}$, let $0=\lambda_1<\lambda_2\le\dots\le\lambda_n$ be the
+eigenvalues of $-Q$, and let $H_y$ be the hitting time of the state $y$.  In this paper
+\emph{chain} always means a chain of this kind.  We measure the distance from
+equilibrium at time $t$ by the four quantities
+\begin{align*}
+ d(t)&=\max_x\norm{P_t(x,\cdot)-\pi},&
+ s(t)&=\max_{x,y}\Bigl(1-\frac{P_t(x,y)}{\pi_y}\Bigr),\\
+ \dbar(t)&=\max_{x,y}\norm{P_t(x,\cdot)-P_t(y,\cdot)},&
+ u(t)&=\max_{x,y}\Bigl|\frac{P_t(x,y)}{\pi_y}-1\Bigr| .
+\end{align*}
+Here $\norm{\mu-\nu}=\max_{A}|\mu(A)-\nu(A)|$ is the total variation distance, $s$ is
+called the separation, and $u$ is the uniform distance.  They satisfy
+\begin{equation}\label{eq:dds}
+ d(t)\le\dbar(t)\le s(t)\le u(t).
+\end{equation}
+The first inequality holds because $\pi$ is an average of the laws
+$P_t(y,\cdot)$.  For the second, $P_t(x,\cdot)=(1-s(t))\pi+s(t)\nu_x$ for some
+probability measure $\nu_x$, so $\norm{P_t(x,\cdot)-P_t(y,\cdot)}
+=s(t)\norm{\nu_x-\nu_y}\le s(t)$.
+
+We compare these quantities with four parameters given by mean hitting times:
+\[
+ \tau_0=\sum_{y\in V}\pi_y\,\E_xH_y,\quad
+ M=\max_y\E_\pi H_y,\quad
+ h=\max_{x,y}\E_xH_y,\quad
+ T=\max_{x,y}\bigl(\E_xH_y+\E_yH_x\bigr).
+\]
+The number $\tau_0$, called Kemeny's constant, does not depend on the starting state $x$,
+and by the eigentime identity \cite[(4.9)]{AF}
+\begin{equation}\label{eq:tau0}
+ \tau_0=\sum_{j=2}^n\frac1{\lambda_j}.
+\end{equation}
+Since $\tau_0=\sum_y\pi_y\,\E_\pi H_y$, we have $\tau_0\le M\le h\le T\le2h$.  Aldous
+\cite{Ald} showed that mixing times of reversible chains can be described by hitting
+times up to universal constants.  Table~\ref{tab} gives the best constants for the four
+parameters above.  The first row is known.  In the next three rows the constants for $\tau_0$
+follow from the results of V\'azquez Velasco \cite{VV}.  The upper bounds for $M$ follow from a
+theorem of Hermon \cite{Her}.  As far as we know, the constants for $h$ and $T$ below the first row
+are new.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l@{\qquad}cccc}
+\toprule
+ &$\tau_0$&$M$&$h$&$T$\\
+\midrule
+$1/\lambda_2$&$1$&$1$&$1/2$&$1/4$\\
+$\min\{t:d(t)\le\frac14\}$&$\ln4=1.3862\ldots$&$\ln2=0.6931\ldots$&$0.3548\ldots$&$0.2179\ldots$\\
+$\min\{t:\dbar(t)\le\frac1e\}$&$1.0879\ldots$&$1$&$1/2$&$1/4$\\
+$\min\{t:s(t)\le\frac1e\}$&$1.0879\ldots$&$1$&$1/2$&$1/4$\\
+$\min\{t:u(t)\le\frac14\}$&none&$\ln4=1.3862\ldots$&$0.7178\ldots$&$0.4699\ldots$\\
+\bottomrule
+\end{tabular}
+\caption{The smallest $C$ such that the quantity on the left is at most $C$ times the
+parameter on top for every chain.}\label{tab}
+\end{table}
+
+\subsection{Kemeny's constant}
+
+Aldous and Fill call $\tau_1=\min\{t:\dbar(t)\le1/e\}$ the variation threshold.
+They prove that $\tau_1\le66\,\tau_0$ \cite[Lemma~4.15]{AF} and ask whether
+$\tau_1\le\tau_0$ \cite[Open Problem~4.48(a)]{AF}.  Shmalo \cite{Shm} showed that
+the answer is no.  To state the lower bound found there, let $E_1,E_2,\dots$ be
+independent exponential variables with mean $1$, put
+$\Gamma_k=E_1+\dots+E_k$, and for $x\ge0$ let
+\begin{equation}\label{eq:S}
+ S_k(x)=\P(\Gamma_k>kx)=e^{-kx}\sum_{j=0}^{k-1}\frac{(kx)^j}{j!}.
+\end{equation}
+For $0<\eps<1$ let $\gamma_k(\eps)$ be the number with
+$\P(\Gamma_k>\gamma_k(\eps))=\eps$, and put $t_k=\gamma_k(1/e)$.  Shmalo's chains with
+$k+1$ states have $\tau_1/\tau_0$ as close as we like to $t_k/k$, and among
+$k\le60$ the largest of these numbers is $t_4/4=1.0879\ldots$.  A
+counterexample with three states was also given by He \cite{He}.  Both papers
+leave the best constant open.  It was found by V\'azquez Velasco \cite{VV}, whose note is dated
+22~December 2026.  The next two theorems are in this note, which has the constants for $n\le4$ in
+the form $\max_{k\le n-1}t_k/k$.
+
+\begin{theorem}[V\'azquez Velasco \cite{VV}]\label{thm:main}
+For every chain and every $t\ge0$,
+\begin{equation}\label{eq:main}
+ s(t)\;\le\;\P\Bigl(\sum_{j=2}^n\frac{E_j}{\lambda_j}>t\Bigr)
+ \;\le\;\max_{1\le k\le n-1}S_k\Bigl(\frac t{\tau_0}\Bigr).
+\end{equation}
+For every $n\ge2$ and $x>0$ we have
+\[
+ \sup d(x\tau_0)=\sup\dbar(x\tau_0)=\sup s(x\tau_0)=\max_{1\le k\le n-1}S_k(x),
+\]
+where the suprema are over all chains with $n$ states.
+\end{theorem}
+
+In general the suprema are not attained.  For example, the measures $\nu_x$ that we used for
+\eqref{eq:dds} satisfy
+$P_t(x,\cdot)-\pi=s(t)(\nu_x-\pi)$, so $d(t)\le(1-\min_y\pi_y)\,s(t)<s(t)$ for every chain.
+Here $s(t)>0$ because the matrix $P_t$ is invertible.
+
+\begin{theorem}[V\'azquez Velasco \cite{VV}]\label{thm:const}
+The smallest constant $C$ such that $\tau_1\le C\,\tau_0$ for every chain is
+\[
+ C=\frac{t_4}4=1.08799\,81719\,50\ldots\,.
+\]
+It is also the smallest constant for which $\min\{t:s(t)\le1/e\}\le C\,\tau_0$
+for every chain.  For chains with $n$ states the smallest constant is $1$ for
+$n=2$, $t_2/2=1.0730\ldots$ for $n=3$, $t_3/3=1.0860\ldots$ for $n=4$, and
+$t_4/4$ for every $n\ge5$, in both cases.
+\end{theorem}
+
+\begin{corollary}\label{cor:levels}
+Let $0<\eps<1$ and $C(\eps)=\sup_{k\ge1}\gamma_k(\eps)/k$.  For every chain,
+$d(t)$, $\dbar(t)$ and $s(t)$ are at most $\eps$ for all $t\ge C(\eps)\tau_0$, and
+for none of the three can $C(\eps)$ be replaced by a smaller constant.
+Moreover, $C(\eps)=1$ if $\frac12\le\eps<1$, and $C(\eps)=\ln(1/\eps)$ if
+$0<\eps\le e^{-x_1}=0.2846\ldots$, where $x_1=1.2564\ldots$ is the positive root
+of $e^x=1+2x$.
+\end{corollary}
+
+The first part of the corollary follows from \cite[(3)]{VV}, where the constant is given for every
+level and every number of states.  The second part is not in that note.  There is no bound of this kind for the uniform distance, as \eqref{eq:two} below shows for
+$p\to0$.
+
+We found these results independently on 23~December 2026, and learned of \cite{VV} only when this
+paper was finished.  We keep our proof because it can be read on its own:
+Section~\ref{sec:upper} contains short proofs of the two known theorems on which \eqref{eq:main}
+rests, and the lemma behind the second one also gives the second part of
+Corollary~\ref{cor:levels}.
+
+\subsection{Hitting times and commute times}
+
+For $0<p\le\frac12$ and $\lambda>0$ consider the chain with two states that jumps from the
+first to the second state at rate $\lambda(1-p)$ and back at rate $\lambda p$.  Its
+stationary distribution is $(p,1-p)$, the eigenvalue $\lambda_2$ is $\lambda$, and a short
+computation gives
+\begin{equation}\label{eq:two}
+\begin{gathered}
+ \tau_0=\frac1\lambda,\qquad M=\frac{1-p}{\lambda p},\qquad h=\frac1{\lambda p},\qquad
+ T=\frac1{\lambda p(1-p)},\\
+ d(t)=(1-p)e^{-\lambda t},\qquad\dbar(t)=s(t)=e^{-\lambda t},\qquad
+ u(t)=\frac{1-p}p\,e^{-\lambda t}.
+\end{gathered}
+\end{equation}
+The next three theorems say that these chains are extremal for $M$, $h$ and $T$.  For the
+uniform distance this is true at all times.
+
+\begin{theorem}\label{thm:unif}
+For every chain and every $t>0$,
+\begin{align}
+ u(t)&\le\max_{0<p\le1/2}\frac{1-p}p\exp\Bigl(-\frac{(1-p)\,t}{pM}\Bigr),\label{eq:uM}\\
+ u(t)&\le\max_{0<p\le1/2}\frac{1-p}p\exp\Bigl(-\frac t{ph}\Bigr),\label{eq:uh}\\
+ u(t)&\le\max_{0<p\le1/2}\frac{1-p}p\exp\Bigl(-\frac t{p(1-p)T}\Bigr).\label{eq:uT}
+\end{align}
+\end{theorem}
+
+The right side of \eqref{eq:uM} is $M/(et)$ for $t\le M$ and $e^{-t/M}$ for $t\ge M$, and
+the right side of \eqref{eq:uh} is $\frac ht\,e^{-1-t/h}$ for $t\le h$ and $e^{-2t/h}$ for
+$t\ge h$.
+
+\begin{theorem}\label{thm:sep}
+For every chain we have $s(t)\le e^{-4t/T}$ for $t\ge T/4$ and $\dbar(t)\le e^{-4t/T}$ for
+$t\ge T/8$.
+\end{theorem}
+
+\begin{theorem}\label{thm:tv}
+For every chain,
+\begin{align}
+ d(t)&\le\tfrac12\,e^{-t/M}&&\text{for }t\ge\tfrac12M,\label{eq:dM}\\
+ d(t)&\le\max_{0<p\le1/2}(1-p)\exp\Bigl(-\frac t{ph}\Bigr)&&\text{for }t\ge(\sqrt5-2)h,
+ \label{eq:dh}\\
+ d(t)&\le\max_{0<p\le1/2}(1-p)\exp\Bigl(-\frac t{p(1-p)T}\Bigr)
+ &&\text{for }t\ge\tfrac{2-\sqrt2}4\,T.\label{eq:dT}
+\end{align}
+\end{theorem}
+
+By \eqref{eq:two}, every bound in these theorems is an equality for a chain with two
+states, for each $t$ in the given range and each value of the parameter.  In
+Theorem~\ref{thm:sep} and \eqref{eq:dM} it is the chain with $p=\frac12$.  The ranges of $t$
+cannot be enlarged.
+
+\begin{theorem}\label{thm:range}
+For $0<x<\frac14$ there is a chain with three states and $s(xT)>e^{-4x}$, and for
+$0<x<\frac18$ there is one with $\dbar(xT)>e^{-4x}$.  There are also chains with three states
+such that
+\begin{align*}
+ d(xM)&>\max_{0<p\le1/2}(1-p)\exp\Bigl(-\frac{(1-p)\,x}p\Bigr)&&\text{if }0<x<\tfrac12,\\
+ d(xh)&>\max_{0<p\le1/2}(1-p)\exp\Bigl(-\frac xp\Bigr)&&\text{if }0<x<\sqrt5-2,\\
+ d(xT)&>\max_{0<p\le1/2}(1-p)\exp\Bigl(-\frac x{p(1-p)}\Bigr)
+ &&\text{if }0<x<\tfrac{2-\sqrt2}4 .
+\end{align*}
+\end{theorem}
+
+So for $d$, $\dbar$ and $s$ the chains with two states are extremal exactly in the ranges of
+Theorems~\ref{thm:sep} and~\ref{thm:tv}.  For smaller $t$ we do not know the extremal chains,
+but Proposition~\ref{prop:below} gives close bounds for the separation shortly before $T/4$.
+Solving for $t$ we get the best constants for the mixing times.
+
+\begin{corollary}\label{cor:hit}
+Let $\phi=(\sqrt5-1)/2$.  For every chain the time $\min\{t:d(t)\le\eps\}$ is at most
+\begin{align*}
+ &M\ln\frac1{2\eps}&&\text{if }0<\eps\le\tfrac12e^{-1/2}=0.3032\ldots,\\
+ &h\max_{0<p\le1/2}p\ln\frac{1-p}\eps&&\text{if }0<\eps\le\phi e^{-\phi}=0.3331\ldots,\\
+ &T\max_{0<p\le1/2}p(1-p)\ln\frac{1-p}\eps
+ &&\text{if }0<\eps\le2^{-1/2}e^{-2^{-1/2}}=0.3486\ldots,
+\end{align*}
+and none of the three factors of $M$, $h$ and $T$ can be replaced by a smaller one.  For
+$\eps=\frac14$ they are $\ln2$, $0.35489\ldots$ and $0.21796\ldots$.
+\end{corollary}
+
+For larger $\eps<1$ the best factors are larger than those that chains with two states give, by
+Theorem~\ref{thm:range}.
+
+In the same way Theorem~\ref{thm:unif} gives the last row of the table: for
+$\eps=\frac14$ the factors are $\ln4$, the number $0.71782\ldots$ whose product with its
+exponential is $4/e$, and
+$\max_pp(1-p)\ln(4(1-p)/p)=0.46992\ldots$.  Theorem~\ref{thm:sep} gives the third and
+the fourth row, because $T\le2h$ and $T\le4M$, and Lemma~\ref{lem:gap} below, which is
+known, gives the first.
+
+All theorems, corollaries and propositions of this paper have also been proved in Lean, for
+continuous time.  The end of the paper says what this covers.
+
+\subsection{Remarks}
+
+\begin{remark}\label{rem:known}
+\emph{Earlier results for $\tau_0$.}  The two inequalities in \eqref{eq:main} come from two
+different parts of the literature, and V\'azquez Velasco \cite{VV} put them together first.  The
+first is the continuous-time form of a theorem of Jerison \cite[Theorem~1.4]{Jer}, who found for every reversible chain
+in discrete time with nonnegative eigenvalues $\beta_j$ a strong stationary time that is a
+sum of independent geometric variables with means $1/(1-\beta_j)$.  It continues work of
+Matthews \cite{Mat}, Fill \cite{Fil09a,Fil09b} and Miclo \cite{Mic}, and it rests on a
+theorem of Micchelli and Willoughby \cite{MW}.  For birth-and-death chains it is an
+equality \cite{DSC,Fil09a}.  The second inequality is a theorem of Abbe, Huang and Telatar
+\cite{AHT}, who proved a conjecture of Telatar about channels with several antennas.  It
+also follows from a theorem of Rinott, Scarsini and Yu \cite{RSY} about a game between teams
+of gladiators.  For squares of Gaussian variables such an inequality is due to Sz\'ekely and
+Bakirov \cite{SB}.  Since $2E_1$ has the law of a sum of two such squares, their theorem can be
+used in place of Lemma~\ref{lem:RSY} to find the constant in Theorem~\ref{thm:const}: at the
+level $1/e$ the extremal number of equal squares is $8$, which means four exponential
+variables.
+\end{remark}
+
+\begin{remark}
+\emph{Earlier results for hitting times.}  Levin and Peres
+\cite[Theorem~10.22 and Remark~10.23]{LP} prove for lazy reversible chains in discrete time
+that $\min\{t:u(t)\le\frac14\}\le4M+1$ and
+$\min\{t:d(t)\le\frac14\}\le2M+1\le2h+1$.  Hermon \cite[Theorem~1]{Her} bounds
+$u(t)$ for $t\ge1/\lambda_2$ in terms of $M$ and $\lambda_2$, by an optimization over the other
+eigenvalues.  With $\lambda_2\ge1/M$ his bound gives \eqref{eq:uM} for $t\ge M$ and then
+\eqref{eq:dM}, so the upper bounds in the column of $M$ in Table~\ref{tab} follow from his theorem, and
+we use his idea in Sections~\ref{sec:hit} and~\ref{sec:tv}.  The bound $\lambda_2\ge4/T$ is due to
+Lenz, Schmidt and Stollmann \cite[Theorem~3.6]{LSS}, who state it for the resistance metric.
+For $h$ and $T$ we have not found the other constants of the table in the literature, and for
+Theorem~\ref{thm:range} we know of no earlier result.
+\end{remark}
+
+\begin{remark}\label{rem:disc}
+\emph{Discrete time.}  Let $P$ be the transition matrix of an irreducible reversible
+chain in discrete time with nonnegative eigenvalues, for example a lazy chain, that is, one
+with $P(x,x)\ge\frac12$ for all $x$.  Then Theorems~\ref{thm:unif}, \ref{thm:sep}
+and~\ref{thm:tv} hold for the powers $P^t$, $t=1,2,\dots$, in place of $P_t$, where $M$, $h$
+and $T$ are defined by the hitting times of this chain.  We prove this in
+Section~\ref{sec:disc}.  So, for example, a lazy reversible chain satisfies
+$\min\{t:d(t)\le\frac14\}\le\lceil0.3549\,h\rceil$, where $0.3549$ is the constant
+$0.35489\ldots$ of Corollary~\ref{cor:hit}, rounded up.  The matrices $P=I+\delta Q$ with small
+$\delta$ show that the exact constants remain best possible.
+\end{remark}
+
+\begin{remark}
+The variance of $\sum_jE_j/\lambda_j$ is $\sum_j\lambda_j^{-2}\le\tau_0/\lambda_2$.  By
+\eqref{eq:main} and Cantelli's inequality, $s(t)\le\eps$ for
+$t\ge\tau_0+\sqrt{(\frac1\eps-1)\,\tau_0/\lambda_2}$.  So if $\lambda_2\tau_0\to\infty$ for a
+sequence of chains, then $\min\{t:s(t)\le\eps\}\le(1+o(1))\,\tau_0$ for every $\eps$.  As a
+bound for all such sequences this is best possible, since for the chains of
+Section~\ref{sec:sharp} with $n=k+1\to\infty$ and small $\delta$ we have
+$\lambda_2\tau_0\to\infty$ and $d(x\tau_0)\to1$ for $x<1$.  For a single sequence the time can be
+much shorter.  If all rates $Q(x,y)$ with $x\ne y$ are equal to $\frac1n$, then
+$\lambda_2\tau_0=\tau_0=n-1$, but $s(t)=e^{-t}$.
+\end{remark}
+
+\begin{remark}
+Reversibility is needed.  On the directed cycle with $n$ states and rate $1$ all four
+parameters are at most $n$, but the mixing times are of order $n^2$.
+\end{remark}
+
+\section{Kemeny's constant: the upper bound}\label{sec:upper}
+
+The first inequality in \eqref{eq:main} uses the following theorem.  We give a short proof,
+so that this paper can be read on its own.
+
+\begin{lemma}[Micchelli and Willoughby {\cite[Theorem~3.2]{MW}}]\label{lem:MW}
+Let $A$ be a symmetric matrix with nonnegative entries and with eigenvalues
+$\theta_1\le\dots\le\theta_n$.  Then for $1\le k\le n$ all entries of
+$(A-\theta_1I)(A-\theta_2I)\cdots(A-\theta_kI)$ are nonnegative.
+\end{lemma}
+
+\begin{proof}
+We use induction on $n$.  For $k=n$ the product is $0$, also if $n=1$.  Let $1\le k<n$, and let
+$p_k(t)=\prod_{i\le k}(t-\theta_i)$.  We show that the last column of $p_k(A)$ is nonnegative;
+the same is then true for every column, because the rows and columns can be renumbered.  Let $B$
+be the matrix $A$ without its last row and column, let $b\ge0$ be the last column of $A$ without
+its last entry, and let $\nu_1\le\dots\le\nu_{n-1}$ be the eigenvalues of $B$.  Then
+$\nu_i\le\theta_{i+1}$ for all $i$.  By Cramer's rule the last column of $(tI-A)^{-1}$ has the last
+entry $\prod_{i<n}(t-\nu_i)/\prod_{i\le n}(t-\theta_i)$, and its other entries are this
+number times $(tI-B)^{-1}b$.  With $q_j(t)=\prod_{i\le j}(t-\nu_i)$ and
+$r_j(t)=\prod_{j<i<n}(t-\nu_i)$ we have
+\[
+ \prod_{i<n}(t-\nu_i)\,(tI-B)^{-1}=\sum_{j=0}^{n-2}r_{j+1}(t)\,q_j(B),
+\]
+because multiplication by $tI-B=(t-\nu_{j+1})I-(B-\nu_{j+1}I)$ turns the right side into a
+telescoping sum with the value $r_0(t)I-q_{n-1}(B)=r_0(t)I$.  Now
+$p_k(A)=\frac1{2\pi i}\oint p_k(t)(tI-A)^{-1}\,dt$ over a large circle, and
+$\frac1{2\pi i}\oint r(t)\prod_{i>k}(t-\theta_i)^{-1}\,dt$ is the divided difference
+$r[\theta_{k+1},\dots,\theta_n]$ of the polynomial $r$.  Hence the last column of $p_k(A)$ has the
+last entry $r_0[\theta_{k+1},\dots,\theta_n]$, and the vector of its other entries is
+\[
+ \sum_{j=0}^{n-2}r_{j+1}[\theta_{k+1},\dots,\theta_n]\;q_j(B)\,b .
+\]
+By the induction hypothesis $q_j(B)$ has nonnegative entries.  It remains to see that
+$r_j[\theta_{k+1},\dots,\theta_n]\ge0$ for $0\le j<n$.  For a polynomial $g$ and numbers
+$z_1,\dots,z_l$ the function $(t-\nu)g(t)$ has the divided difference
+\[
+ (z_l-\nu)\,g[z_1,\dots,z_l]+g[z_1,\dots,z_{l-1}],
+\]
+without the second term if $l=1$.  We use this to remove the factors of $r_j$ one after the
+other, beginning with $t-\nu_{n-1}$.  When the factor $t-\nu_i$ is removed, the last point is
+$\theta_e$ with $e\ge i+1$, and $\theta_e-\nu_i\ge0$.  In the end only divided differences of the
+constant $1$ remain, and these are $0$ or $1$.
+\end{proof}
+
+\begin{proposition}\label{prop:sep}
+For every $t\ge0$ we have
+$s(t)\le\P\bigl(\sum_{j=2}^nE_j/\lambda_j>t\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu_1\ge\dots\ge\mu_{n-1}>0$ be the numbers $\lambda_2,\dots,\lambda_n$ in
+decreasing order.  Put $A_0=I$ and
+\[
+ A_k=\prod_{j=1}^k\frac{Q+\mu_jI}{\mu_j},\qquad 1\le k\le n-1.
+\]
+\emph{Each $A_k$ is a stochastic matrix.}  Its row sums are $1$ because
+$Q\one=0$.  Let $D$ be the diagonal matrix with entries $\pi_x$.  By
+reversibility $D^{1/2}QD^{-1/2}$ is symmetric, so for large $c$ the matrix
+$A=cI+D^{1/2}QD^{-1/2}$ is symmetric with nonnegative entries, and its
+eigenvalues are $c-\mu_1\le\dots\le c-\mu_{n-1}<c$.  By Lemma~\ref{lem:MW} the
+matrix
+\[
+ \prod_{j=1}^k\bigl(A-(c-\mu_j)I\bigr)
+ =D^{1/2}\Bigl(\prod_{j=1}^k(Q+\mu_jI)\Bigr)D^{-1/2}
+\]
+has nonnegative entries, and so has $A_k$.
+
+\emph{Every row of $A_{n-1}$ is $\pi$.}  By reversibility the eigenvectors of $Q$ span
+all functions on $V$, and those with nonzero eigenvalues are orthogonal to $\one$ in
+$L^2(\pi)$.  So $A_{n-1}$ and the map $f\mapsto\sum_y\pi_yf(y)\one$ both send these
+eigenvectors to $0$ and $\one$ to $\one$, and hence they are equal.
+
+\emph{A formula for $P_t$.}  Let $N$ be the process on $\{0,\dots,n-1\}$ that
+starts at $0$, jumps from $k$ to $k+1$ at rate $\mu_{k+1}$ for $k\le n-2$, and
+stays at $n-1$, and let $p_k(t)=\P(N_t=k)$.  From the definition,
+\[
+ A_kQ=\mu_{k+1}(A_{k+1}-A_k)\quad(k\le n-2),\qquad A_{n-1}Q=0.
+\]
+So $B_t=\sum_kp_k(t)A_k$ satisfies $B_0=I$ and
+\[
+ B_t'=\sum_{k=0}^{n-2}p_k(t)\,\mu_{k+1}(A_{k+1}-A_k)=B_tQ,
+\]
+and therefore $P_t=\sum_{k=0}^{n-1}p_k(t)A_k$.  All terms are nonnegative, so for
+all $x,y$ we have $P_t(x,y)\ge p_{n-1}(t)\,\pi_y$, that is,
+$s(t)\le1-p_{n-1}(t)$.  Finally, $N$ reaches $n-1$ after a sum of independent
+exponential times with rates $\mu_1,\dots,\mu_{n-1}$.
+\end{proof}
+
+\begin{lemma}[Abbe, Huang and Telatar]\label{lem:RSY}
+Let $a_1,\dots,a_m\ge0$ with $a_1+\dots+a_m=1$, and let $x>0$.  Then
+\[
+ \P\Bigl(\sum_{i=1}^ma_iE_i>x\Bigr)\le\max_{1\le k\le m}S_k(x).
+\]
+\end{lemma}
+
+
+This is proved in \cite{AHT}.  It is also the limit $N\to\infty$ of \cite[Theorem~4.3(a)]{RSY}, where
+$x$ is replaced by $x$ times the mean of $N$ independent exponential variables.  The following
+proof has the same plan as these two, but its last step is shorter, and we use this step again in
+Section~\ref{sec:const}.
+
+\begin{lemma}\label{lem:mode}
+Let $b_1,\dots,b_r>0$ with $r\ge2$, and let $v$ be the density of $b_1E_1+\dots+b_rE_r$ on
+$(0,\infty)$.  There is a number $m>0$ such that $v'>0$ on $(0,m)$ and $v'<0$ on $(m,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Let $w$ be the density of $b_1E_1+\dots+b_{r-1}E_{r-1}$.  The Laplace transform of $v$ is that
+of $w$ divided by $1+b_rs$, and $v(0)=0$, so
+\begin{equation}\label{eq:vw}
+ v+b_rv'=w .
+\end{equation}
+By induction there is an $m'\ge0$ such that $w'>0$ on $(0,m')$ and $w'<0$ on $(m',\infty)$; for
+$r=2$ we have $m'=0$.  For $0<y\le m'$
+\[
+ v(y)=\int_0^{y/b_r}w(y-b_rz)\,e^{-z}\,dz<w(y),
+\]
+so $v'>0$ on $(0,m']$, and if $m'=0$, then $v'(0+)=w(0+)/b_r>0$.  At a zero $y>m'$ of $v'$ we
+have $b_rv''(y)=w'(y)<0$ by \eqref{eq:vw}.  So $v'$ has at most one zero, and it has one because
+$v(y)\to0$ as $y\to\infty$.
+\end{proof}
+
+We call $m$ the mode of $v$.  The proof shows that the mode becomes larger if a term is added to the
+sum.
+
+\begin{lemma}\label{lem:T}
+Let $k\ge1$ and $x>0$, let $E_0$ be exponential with mean $1$ and independent of $\Gamma_k$, and for
+$0\le a\le\frac1{k+1}$ let
+\[
+ T(a)=\P\Bigl(aE_0+\frac{1-a}k\,\Gamma_k>x\Bigr),\qquad\text{so that}\quad
+ T(0)=S_k(x),\quad T\bigl(\tfrac1{k+1}\bigr)=S_{k+1}(x).
+\]
+Then $T(a)\le\max\{S_k(x),S_{k+1}(x)\}$ for all $a$.  Moreover $S_{k+1}(x)>S_k(x)$ if $x\le1$, and
+$S_{k+1}(x)<S_k(x)$ if $x>\frac{k+2}{k+1}$.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:RSY} and Lemma~\ref{lem:T}]
+\emph{Changing two weights.}  Let $S=\sum_ia_iE_i$.  For $i\ne j$ with $a_i,a_j>0$ let $u_{ij}$ be
+the density of $S+a_iE'+a_jE''$, where $E'$ and $E''$ are two more independent exponential
+variables with mean $1$.  If we replace $a_i$ by $a_i+\delta$ and $a_j$ by $a_j-\delta$, then
+\begin{equation}\label{eq:pair}
+ \frac{\partial}{\partial\delta}\,\P(S>x)\Big|_{\delta=0}=(a_j-a_i)\,u_{ij}'(x) .
+\end{equation}
+Indeed, let $L(s)=\prod_i(1+a_is)^{-1}$ be the Laplace transform of the density of $S$.  Then
+\[
+ \frac{\partial L}{\partial\delta}\Big|_{\delta=0}
+ =\Bigl(\frac s{1+a_js}-\frac s{1+a_is}\Bigr)L(s)
+ =\frac{(a_i-a_j)\,s^2L(s)}{(1+a_is)(1+a_js)}
+\]
+is the Laplace transform of $(a_i-a_j)u_{ij}''$, and we integrate over $(x,\infty)$.
+
+\emph{At most two values.}  Let $(a_1,\dots,a_m)$ be a point where $\P(S>x)$ is largest.  We
+show that $0<a_1\le a_2<a_3$ is impossible, also after a renumbering.  Suppose that this holds.  By
+\eqref{eq:pair} for the indices $1$ and $3$ we have $u_{13}'(x)=0$.  If $a_1<a_2$, then
+$u_{12}'(x)=0$ in the same way.  If $a_1=a_2$, then $u_{12}'(x)\ge0$, because otherwise by
+\eqref{eq:pair} the weights $a_1+\delta$ and $a_1-\delta$ with a small $\delta>0$ would give a
+larger probability.  Let $w$ be the density of $S+a_1E'$, and let $v$ be the density of
+$S+a_1E'+a_2E''+a_3E'''$.  As in \eqref{eq:vw},
+\[
+ u_{12}+a_2u_{12}'=w=u_{13}+a_3u_{13}',\qquad v+a_3v'=u_{12},\qquad v+a_2v'=u_{13} .
+\]
+The first relation gives $u_{12}(x)\le u_{13}(x)$, and by the other two
+$(a_3-a_2)v'(x)=u_{12}(x)-u_{13}(x)\le0$.  But $u_{12}'(x)\ge0$ says that $x$ is not larger than the mode
+of $u_{12}$, which is smaller than the mode of $v$.  So $v'(x)>0$, a contradiction.
+
+Therefore either all nonzero numbers $a_i$ are equal, and $\P(S>x)=S_k(x)$, where $k$ is their number,
+or one of them, $a$, is smaller than the others, and these are equal to $b=\frac{1-a}k$, where
+$k\le m-1$ is their number.  In the second case $\P(S>x)=T(a)$ with $0<a<\frac1{k+1}$.  So
+Lemma~\ref{lem:RSY} follows from Lemma~\ref{lem:T}.
+
+\emph{One weight against the others.}  Let $0<a<\frac1{k+1}$ and $b=\frac{1-a}k$, so that $a<b$.  By
+\eqref{eq:pair} we have $T'(a)=(b-a)u'(x)$, where $u$ is the density of the sum of $a\Gamma_2$ and an
+independent copy of $b\Gamma_{k+1}$.  We differentiate the convolution
+\[
+ u(y)=\int_0^y\frac{z\,e^{-z/a}}{a^2}\cdot\frac{(y-z)^k\,e^{-(y-z)/b}}{k!\,b^{k+1}}\,dz
+\]
+and see that, with a positive factor $C$ and with $c=\frac1a-\frac1b>0$,
+\[
+ u'(x)=C\int_0^xz(x-z)^{k-1}\,(kb-x+z)\,e^{-cz}\,dz .
+\]
+Let $\mu$ and $\sigma^2$ be the mean and the variance of the probability density on $(0,x)$ that is
+proportional to $z(x-z)^{k-1}e^{-cz}$.  Since $kb=1-a$, the sign of $T'(a)$ is the sign of
+\[
+ W(a)=\mu-(x-1+a) .
+\]
+The integral of the derivative of $z^2(x-z)^ke^{-cz}$ over $(0,x)$ is $0$, and this says that
+$2x-(k+2)\mu-cx\mu+c(\mu^2+\sigma^2)=0$, that is,
+\[
+ \sigma^2=\mu(x-\mu)+\frac{(k+2)\mu-2x}c .
+\]
+At a zero of $W$ we have $\mu=x-1+a$, and with $\frac1c=\frac{a(1-a)}{1-(k+1)a}$ this becomes
+\[
+ \sigma^2=\frac{(1-a)^2(x-1-a)}{1-(k+1)a} .
+\]
+Moreover $\frac{d\mu}{dc}=-\sigma^2$ and $\frac{dc}{da}=-\frac1{a^2}-\frac k{(1-a)^2}$.  So at a zero
+of $W$
+\[
+ W'(a)=\sigma^2\Bigl(\frac1{a^2}+\frac k{(1-a)^2}\Bigr)-1
+ =\frac{(x-1-a)\bigl((1-a)^2+ka^2\bigr)}{a^2(1-(k+1)a)}-1,
+\]
+and this has the sign of
+\[
+ x-1-\psi(a),\qquad\psi(a)=\frac{a(1-a)}{(1-a)^2+ka^2}=\frac\rho{1+k\rho^2},\quad\rho=\frac a{1-a} .
+\]
+Since $0<\rho<\frac1k$, the function $\psi$ is strictly increasing, and it increases from $0$ to
+$\frac1{k+1}$.  Finally, for $a\to\frac1{k+1}$ we have $c\to0$, $\mu\to\frac{2x}{k+2}$ and
+\[
+ W(a)\to\frac k{k+2}\Bigl(\frac{k+2}{k+1}-x\Bigr) .
+\]
+
+If $x>\frac{k+2}{k+1}$, then $W<0$ near the right end of the interval, and $W'>0$ at every zero,
+because $x-1>\frac1{k+1}>\psi$.  So $W$ has no zero, $T$ is strictly decreasing, and
+$S_{k+1}(x)<S_k(x)$.
+
+If $x<\frac{k+2}{k+1}$, then $W>0$ near the right end.  Suppose that $W$ changes its sign from plus to
+minus at some point.  There $W'\le0$ and hence $\psi\ge x-1$.  Later $W$ changes its sign from
+minus to plus, and there $W'\ge0$ and $\psi\le x-1$.  This is impossible, because $\psi$ is strictly
+increasing.  So $T$ first decreases, on an interval that may be empty, and then increases, and
+$T\le\max\{T(0),T(\frac1{k+1})\}$.  For $x=\frac{k+2}{k+1}$ this follows by continuity in $x$.  If
+$x\le1$, then $x-1<\psi$ on the whole interval, so $W'<0$ at every zero of $W$, and hence $W$ has no
+zero, $T$ is strictly increasing, and $S_{k+1}(x)>S_k(x)$.
+\end{proof}
+
+The second inequality in \eqref{eq:main} follows with $m=n-1$, with the weights
+$1/(\lambda_j\tau_0)$, which add up to $1$ by \eqref{eq:tau0}, and with
+$x=t/\tau_0$.
+
+\section{Kemeny's constant: sharpness}\label{sec:sharp}
+
+Let $1\le k\le n-1$ and $x>0$.  We show that there are chains with $n$ states for
+which $d(x\tau_0)$ is as close as we like to $S_k(x)$ or larger.  With
+\eqref{eq:dds} and \eqref{eq:main} this proves the second part of
+Theorem~\ref{thm:main}.  For $n=k+1$ the chains are Shmalo's \cite{Shm}.  V\'azquez Velasco
+\cite{VV} uses other chains, on a path with $n$ states on which the rates may differ.
+
+Let $R>1$ and $0<\delta<1$.  The states are $0,1,\dots,n-1$.  For $1\le i\le k$
+the chain jumps from $i$ to $i-1$ at rate $1$ and from $i-1$ to $i$ at rate
+$\delta$.  For $k<i\le n-1$ it jumps from $i$ to $0$ at rate $R$ and from $0$ to $i$ at
+rate $\delta$.  The graph of possible jumps is a tree, so the chain is reversible.
+Let $\delta\to0$ with $R$ fixed.  The generator converges to a triangular matrix
+with diagonal entries $0$ (once), $-1$ ($k$ times) and $-R$ ($n-1-k$ times), so
+\[
+ \tau_0\to\tau^*=k+\frac{n-1-k}R .
+\]
+Also $\pi_0\to1$, and, uniformly for $t$ in bounded intervals,
+$P_t(k,0)\to\P(\Gamma_k\le t)$, because in the limit the chain goes from $k$ down
+to $0$ in $k$ steps of rate $1$ and stays there.  Since
+$d(t)\ge\pi_0-P_t(k,0)$, we get
+\[
+ \liminf_{\delta\to0}d(x\tau_0)\ge\P(\Gamma_k>x\tau^*).
+\]
+As $R\to\infty$ the right side tends to $\P(\Gamma_k>xk)=S_k(x)$.\qed
+
+\section{Kemeny's constant: the constants}\label{sec:const}
+
+To find the largest of the numbers $S_k(x)$ we compare neighbours.
+
+\begin{lemma}\label{lem:cross}
+For every $k\ge1$ there is a number $x_k$ with $1<x_k\le\frac{k+2}{k+1}$ such that
+$S_{k+1}(x)>S_k(x)$ for $0<x<x_k$ and $S_{k+1}(x)<S_k(x)$ for $x>x_k$.
+\end{lemma}
+
+\begin{proof}
+Put $z=(k+1)x$.  Integration by parts gives
+$\P(\Gamma_{k+1}>z)=\P(\Gamma_k>z)+z^ke^{-z}/k!$, so
+\[
+ S_{k+1}(x)-S_k(x)=\frac{z^ke^{-z}}{k!}-\int_{kx}^{z}\frac{u^{k-1}e^{-u}}{(k-1)!}\,du
+ =\frac{z^ke^{-z}}{k!}\bigl(1-J_k(x)\bigr),
+\]
+where the substitution $u=z(1-v)$ gives
+\[
+ J_k(x)=k\int_0^{1/(k+1)}(1-v)^{k-1}e^{(k+1)xv}\,dv .
+\]
+$J_k$ is continuous and strictly increasing, and by Lemma~\ref{lem:T} we have $J_k(1)<1$ and
+$J_k(x)>1$ for $x>\frac{k+2}{k+1}$.
+\end{proof}
+
+For $k=1$ the condition $S_2(x)=S_1(x)$ reads $1+2x=e^x$, so $x_1$ is the number in
+Corollary~\ref{cor:levels}.  The table lists $t_k/k$, the values of $S_k$ at the
+point $c=t_4/4$, and $x_k$, all rounded.  Interval arithmetic confirms that
+$1.0879981719<c<1.0879981720$ and that $S_k(c)<1/e=0.367879\ldots$ for all $k\le11$
+other than $4$.
+
+\begin{center}\small
+\begin{tabular}{r@{\qquad}lll@{\qquad\qquad}r@{\qquad}lll}
+$k$&$t_k/k$&$S_k(c)$&$x_k$&$k$&$t_k/k$&$S_k(c)$&$x_k$\\[2pt]
+1&1       &0.33689&1.25643&7 &1.08225&0.36248&1.04544\\
+2&1.07310 &0.36046&1.14379&8 &1.07983&0.35968&1.03998\\
+3&1.08608 &0.36671&1.10022&9 &1.07751&0.35672&1.03570\\
+4&1.08800 &0.36788&1.07698&10&1.07532&0.35368&1.03224\\
+5&1.08682 &0.36694&1.06251&11&1.07328&0.35060&1.02940\\
+6&1.08467 &0.36499&1.05262
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:const}]
+Let $c=t_4/4$, so that $S_4(c)=1/e$.  For $k\ge11$ we have
+$c>\frac{13}{12}\ge\frac{k+2}{k+1}\ge x_k$, so $S_{k+1}(c)<S_k(c)$ by
+Lemma~\ref{lem:cross}.  With the values for $k\le11$ this shows that
+$S_k(c)\le1/e$ for all $k$.  By \eqref{eq:dds} and \eqref{eq:main},
+$\dbar(c\tau_0)\le s(c\tau_0)\le1/e$ for every chain.  If $C<c$, then $S_4(C)>1/e$,
+and by Theorem~\ref{thm:main} there is a chain with five states with
+$\dbar(C\tau_0)>1/e$ and $s(C\tau_0)>1/e$, so $C$ is not large enough for either
+inequality.
+
+In the same way one sees that for chains with $n$ states the smallest constant is the least
+$x$ with $\max_{k\le n-1}S_k(x)\le1/e$, which is $\max_{k\le n-1}t_k/k$.  This is $t_4/4$ for
+$n\ge5$, because $S_k(c)\le1/e$ means that $t_k/k\le c$.  For $n\le4$ see the table.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:levels}]
+The functions $S_k$ are continuous and strictly decreasing, so $S_k(x)\le\eps$ if and
+only if $x\ge \gamma_k(\eps)/k$.  Hence for $t\ge C(\eps)\tau_0$ the right side of
+\eqref{eq:main} is at most $\eps$.  If $C<C(\eps)$, then $S_k(C)>\eps$ for some $k$,
+and by Theorem~\ref{thm:main} there is a chain with $d(C\tau_0)>\eps$.
+
+Let $\eps\ge\frac12$.  By Lemma~\ref{lem:T} the numbers $S_k(1)=\P(\Gamma_k>k)$ increase in $k$
+(see also \cite[Corollary~6.2(d)]{RSY}), and by the central limit theorem they tend to
+$\frac12$.  So $S_k(1)<\frac12\le\eps$, that is, $\gamma_k(\eps)\le k$ for every $k$.  By the
+law of large numbers $\gamma_k(\eps)/k\to1$, and so $C(\eps)=1$.
+
+Let $\eps\le e^{-x_1}$ and $x=\ln(1/\eps)\ge x_1$.  Then $S_1(x)=\eps$, and
+$S_2(x)\le S_1(x)$ by the definition of $x_1$.  The table gives $x_2<x_1$, and for $k\ge3$ we have
+$x_k\le\frac{k+2}{k+1}\le\frac54<x_1$.  So
+$S_{k+1}(x)<S_k(x)$ for all $k\ge2$, and therefore $S_k(x)\le\eps$ for all $k$.  Hence
+$C(\eps)\le x$, and $C(\eps)\ge \gamma_1(\eps)=x$.
+\end{proof}
+
+\section{The uniform distance and the separation}\label{sec:hit}
+
+In this section and the next one we compare the chain with its hitting times.  Let
+$f_1=\one,f_2,\dots,f_n$ be functions on $V$ that are orthonormal in $L^2(\pi)$ and satisfy
+$Qf_j=-\lambda_jf_j$.  Sums over $j$ run from $2$ to $n$.  For a given time $t>0$ put
+$q_j=e^{-\lambda_jt}$.  Then
+\begin{equation}\label{eq:spec}
+ \frac{P_t(x,y)}{\pi_y}=1+\sum_jq_jf_j(x)f_j(y).
+\end{equation}
+With $G(x,y)=\sum_jf_j(x)f_j(y)/\lambda_j$ we have
+\begin{equation}\label{eq:hit}
+\begin{gathered}
+ \E_xH_y=G(y,y)-G(x,y),\qquad\E_\pi H_y=G(y,y)=\sum_j\frac{f_j(y)^2}{\lambda_j},\\
+ \E_xH_y+\E_yH_x=\sum_j\frac{(f_j(x)-f_j(y))^2}{\lambda_j}.
+\end{gathered}
+\end{equation}
+These formulas are well known \cite[Chapters~2 and~3]{AF}.  For the first, \eqref{eq:spec}
+at time $0$ shows that $Q$ maps the function $x\mapsto G(x,y)$ to
+$1-\one_{\{x=y\}}/\pi_y$.  So $x\mapsto G(y,y)-G(x,y)$ vanishes at $y$ and $Q$ maps it to
+$-1$ at all other states, and $x\mapsto\E_xH_y$ is the only function with these two
+properties.  The other two formulas follow, because $\sum_x\pi_xG(x,y)=0$.
+
+\begin{lemma}\label{lem:gap}
+For $2\le j\le n$ we have $\lambda_j\ge4/T$.  Moreover $T\le2h$ and $T\le4M$, so
+$\lambda_j\ge2/h$ and $\lambda_j\ge1/M$.
+\end{lemma}
+
+All of this is known; see \cite[Theorem~3.6]{LSS} for the first bound and \cite[(4.2)]{AF} for
+$T\le4M$.
+
+\begin{proof}
+Let $f_j$ be largest at $x$ and smallest at $y$.  Then
+$(f_j(x)-f_j(z))(f_j(z)-f_j(y))\ge0$ for all $z$, and averaging over $z$ with the weights
+$\pi_z$ gives $-f_j(x)f_j(y)-1\ge0$.  Hence
+\[
+ 1\le-f_j(x)f_j(y)\le\tfrac14\bigl(f_j(x)-f_j(y)\bigr)^2\le\tfrac14\lambda_jT
+\]
+by \eqref{eq:hit}.  Clearly $T\le2h$, and $T\le4M$ follows from \eqref{eq:hit} and
+$(\alpha-\beta)^2\le2\alpha^2+2\beta^2$.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:unif}}
+
+By \eqref{eq:spec} and the Cauchy--Schwarz inequality,
+\[
+ \Bigl|\frac{P_t(x,y)}{\pi_y}-1\Bigr|
+ \le\Bigl(\sum_jq_jf_j(x)^2\Bigr)^{1/2}\Bigl(\sum_jq_jf_j(y)^2\Bigr)^{1/2},
+\]
+so $u(t)$ is the largest of the numbers $P_t(x,x)/\pi_x-1=\sum_jq_jf_j(x)^2$.  Let $x$ be a
+state where it is attained, and put $k=u(t)$ and $\varphi_j=f_j(x)$, so that
+\begin{equation}\label{eq:k}
+ k=\sum_j\varphi_j^2q_j .
+\end{equation}
+
+\emph{The bound \eqref{eq:uM}.}  Since $\sum_j\varphi_j^2/\lambda_j=\E_\pi H_x\le M$, we get
+$k\le M\max_j\lambda_jq_j$ from \eqref{eq:k}.  By Lemma~\ref{lem:gap} we can write
+$\lambda_jM=\frac{1-p}p$ with $0<p\le\frac12$.
+
+For the other two bounds let $g(y)=P_t(y,x)/\pi_x=1+\sum_j\varphi_jq_jf_j(y)$.  The choice of $x$
+implies that $g\le1+k$, and the mean of $g$ under $\pi$ is $1$.
+
+\emph{The bound \eqref{eq:uh}.}  The function $H(y)=\E_yH_x=G(x,x)-G(y,x)$ is at most $h$, so
+\[
+ 0\le\sum_y\pi_y\,(1+k-g(y))(h-H(y))=kh-k\,G(x,x)-\sum_j\frac{\varphi_j^2q_j}{\lambda_j}.
+\]
+Here $G(x,x)=\sum_j\varphi_j^2/\lambda_j$, and $k=\sum_j\varphi_j^2q_j$, so this says that
+$\sum_j\varphi_j^2\bigl(hq_j-(k+q_j)/\lambda_j\bigr)\ge0$.  Hence
+$hq_j\ge(k+q_j)/\lambda_j$ for some $j$, that is, $k\le(h\lambda_j-1)q_j$.  By
+Lemma~\ref{lem:gap} we can write $h\lambda_j=\frac1p$ with $0<p\le\frac12$, which gives
+\eqref{eq:uh}.
+
+\emph{The bound \eqref{eq:uT}.}  By \eqref{eq:hit},
+$\sum_j(\varphi_j-f_j(y))^2/\lambda_j\le T$ for every $y$.  We average this with the weights
+$\pi_y(1+k-g(y))$, which are nonnegative and have the sum $k$.  By the Cauchy--Schwarz
+inequality
+\[
+ k\sum_y\pi_y(1+k-g(y))(\varphi_j-f_j(y))^2
+ \ge\Bigl(\sum_y\pi_y(1+k-g(y))(\varphi_j-f_j(y))\Bigr)^2=\varphi_j^2(k+q_j)^2 .
+\]
+So $\sum_j\varphi_j^2(k+q_j)^2/\lambda_j\le k^2T=kT\sum_j\varphi_j^2q_j$, and hence
+$(k+q_j)^2\le kT\lambda_jq_j$ for some $j$.  Write $\lambda_jT=\frac1{p(1-p)}$ with
+$0<p\le\frac12$, and $k=zq_j$.  Then $p(1-p)(z+1)^2\le z$.  There is equality for
+$z=\frac p{1-p}$ and for $z=\frac{1-p}p$, so $z\le\frac{1-p}p$, and \eqref{eq:uT}
+follows.\qed
+
+\subsection*{Proof of Theorem~\ref{thm:sep}}
+
+By \eqref{eq:spec}, the inequality $-4\alpha\beta\le(\alpha-\beta)^2$ and \eqref{eq:hit},
+\[
+ 1-\frac{P_t(x,y)}{\pi_y}=-\sum_jq_jf_j(x)f_j(y)
+ \le\frac14\sum_jq_j\bigl(f_j(x)-f_j(y)\bigr)^2\le\frac T4\max_j\lambda_jq_j .
+\]
+For $t\ge T/4$ the function $\lambda e^{-\lambda t}$ is decreasing for $\lambda\ge4/T$, so by
+Lemma~\ref{lem:gap} the right side is at most $e^{-4t/T}$.
+
+For $A\subset V$ we expand the indicator function of $A$:
+\begin{equation}\label{eq:A}
+ \one_A=\pi(A)+\sum_jc_jf_j,\qquad\sum_jc_j^2=\pi(A)(1-\pi(A))\le\tfrac14 .
+\end{equation}
+Then $P_t(x,A)-P_t(y,A)=\sum_jc_jq_j(f_j(x)-f_j(y))$, and by the Cauchy--Schwarz inequality
+and \eqref{eq:hit} the square of this is at most
+$T\sum_jc_j^2q_j^2\lambda_j\le\frac T4\max_j\lambda_jq_j^2$.  For $t\ge T/8$ the function
+$\lambda e^{-2\lambda t}$ is decreasing for $\lambda\ge4/T$, so this is at most
+$e^{-8t/T}$.\qed
+
+\section{The total variation distance from equilibrium}\label{sec:tv}
+
+We prove Theorem~\ref{thm:tv}.  Fix $t>0$ and a set $A$ with $\emptyset\ne A\ne V$, let
+$a=\pi(A)$ and $b=1-a$, and let
+\[
+ g(y)=P_t(y,A)=a+\sum_jc_jq_jf_j(y)
+\]
+with $c_j$ as in \eqref{eq:A}, so that $\sum_jc_j^2=ab$.  Since $d(t)$ is the largest value of
+$P_t(x,A)-\pi(A)$ over all $x$ and $A$, we have to bound $m=\max g-a$.  We may assume that
+$m>0$.  We write $\E_\pi[f]=\sum_y\pi_yf(y)$ for functions $f$ on $V$.
+
+\subsection{Large times}
+
+By \eqref{eq:A} and the Cauchy--Schwarz inequality,
+$(P_t(x,A)-\pi(A))^2\le\frac14\sum_jq_j^2f_j(x)^2=\frac14\bigl(P_{2t}(x,x)/\pi_x-1\bigr)$, so
+\begin{equation}\label{eq:L2}
+ d(t)\le\tfrac12\sqrt{u(2t)} .
+\end{equation}
+For $t\ge M/2$ this and \eqref{eq:uM} give \eqref{eq:dM}.  For $t\ge h/2$ this and
+\eqref{eq:uh} give $d(t)\le\frac12e^{-2t/h}$, which is \eqref{eq:dh}, with $p=\frac12$.
+
+\subsection{The commute time}\label{sec:dT}
+
+Let $m'=a-\min g$.  Then
+\begin{equation}\label{eq:three}
+ (m+m')^2\le T\sum_jc_j^2q_j^2\lambda_j,\qquad
+ mm'\ge\sum_jc_j^2q_j^2,\qquad
+ bm'\ge\sum_jc_j^2q_j .
+\end{equation}
+The first inequality follows from the Cauchy--Schwarz inequality and \eqref{eq:hit}, applied
+to states where $g$ is largest and smallest.  The second is
+$\E_\pi[(a+m-g)(g-a+m')]\ge0$.  For the third,
+$\sum_jc_j^2q_j=\E_\pi[\one_A(g-a)]=\E_\pi[(1-\one_A)(a-g)]\le bm'$.
+
+We show that the three sums can be replaced by those for a single eigenvalue.  The numbers
+$c_j^2/(ab)$ have the sum $1$.  Let $\alpha_1$ and $\alpha_2$ be the averages of $q_j$ and of
+$q_j^2$ with these weights, and put
+\[
+ q=\frac{\alpha_2}{\alpha_1},\qquad a'=\frac{a\,\alpha_1^2}{\alpha_2}\le a .
+\]
+Then $q$ lies between the smallest and the largest of the $q_j$, so by Lemma~\ref{lem:gap} we
+have $q=e^{-\lambda t}$ with $\lambda\ge4/T$.  We claim that
+\begin{equation}\label{eq:one}
+ \sum_jc_j^2q_j=a'bq,\qquad\sum_jc_j^2q_j^2=a'bq^2,\qquad
+ \sum_jc_j^2q_j^2\lambda_j\le a'bq^2\lambda .
+\end{equation}
+The first two are clear.  For the third let $r(v)=v\ln\frac1v$.  This function is concave on
+$(0,1]$, and $\lambda_j=\frac1t\ln\frac1{q_j}$, so by Jensen's inequality with the weights
+$c_j^2q_j/(ab\alpha_1)$
+\[
+ \sum_jc_j^2q_j^2\lambda_j=\frac1t\sum_jc_j^2q_j\,r(q_j)\le\frac{ab\alpha_1}t\,
+ r\Bigl(\frac{\alpha_2}{\alpha_1}\Bigr)=ab\alpha_1q\lambda=a'bq^2\lambda .
+\]
+
+Let $w=\sqrt{\lambda T}\ge2$, and let $0<p\le\frac12$ with $p(1-p)=1/w^2$.  Put $m=\mu q$,
+$m'=\mu'q$ and $\beta=\sqrt{a'b}$.  As $b=1-a\le1-a'$, we have
+$\beta\le\sqrt{a'(1-a')}$, and by \eqref{eq:three} and \eqref{eq:one}
+\[
+ \mu+\mu'\le\beta w,\qquad\mu\mu'\ge\beta^2,\qquad\mu'\ge a' .
+\]
+The numbers $\beta\sqrt{(1-p)/p}$ and $\beta\sqrt{p/(1-p)}$ have the sum $\beta w$ and the
+product $\beta^2$.  So the first two inequalities give $\mu\le\beta\sqrt{(1-p)/p}$, and the
+first and the third give $\mu\le\beta w-a'$.  If $a'\le p$, then
+$\beta\le\sqrt{p(1-p)}$ and hence $\mu\le1-p$.  If $a'>p$, then $\mu\le\psi(a')$, where
+\[
+ \psi(z)=w\sqrt{z(1-z)}-z,\qquad\psi(p)=1-p,\qquad
+ \psi'(p)=\frac{1-2p}{2p(1-p)}-1 .
+\]
+The function $\psi$ is concave on $[0,1]$, and $\psi'(p)\le0$ if and only if
+$p\ge p_0=1-\frac1{\sqrt2}$.  So $\mu\le1-p$ if $p\ge p_0$, and in all cases
+$\mu\le\max\psi=\frac12(\sqrt{1+w^2}-1)$, as the substitution $z=\frac12(1-\cos\vartheta)$ shows.
+We have proved that $m\le K(\lambda T)\,e^{-\lambda t}$ with $\lambda T\ge4$ and
+\[
+ K(v)=
+ \begin{cases}
+ 1-p&\text{if }v=\frac1{p(1-p)}\text{ with }p_0\le p\le\frac12,\\[2pt]
+ \frac12(\sqrt{1+v}-1)&\text{if }v>v_0=\frac1{p_0(1-p_0)}=2+2\sqrt2 .
+ \end{cases}
+\]
+At $v_0$ both expressions are equal to $1/\sqrt2$.  For $v>v_0$ the derivative of
+$\ln K(v)-vt/T$ is
+\[
+ \frac1{2\sqrt{1+v}\,(\sqrt{1+v}-1)}-\frac tT,
+\]
+which decreases in $v$ and tends to $\frac{2-\sqrt2}4-\frac tT$ as $v\to v_0$, because
+$\sqrt{1+v_0}=1+\sqrt2$.  So for $t\ge\frac{2-\sqrt2}4T$ the maximum of $K(v)e^{-vt/T}$ over
+$v\ge4$ is attained for some $v\le v_0$, where it has the form
+$(1-p)\exp\bigl(-\frac t{p(1-p)T}\bigr)$.  This proves \eqref{eq:dT}.
+
+\subsection{The hitting time}\label{sec:dh}
+
+It remains to prove \eqref{eq:dh} for $(\sqrt5-2)h\le t\le\frac12h$.  Let
+$\phi=\frac{\sqrt5-1}2$.  The function $p\mapsto p^2/(1-p)$ increases on $[1-\phi,\frac12]$ from
+$\phi^3=\sqrt5-2$ to $\frac12$, so there is a $p$ in this interval with
+\[
+ \frac{p^2}{1-p}=\frac th .
+\]
+Let $r=1-p$, so that $\frac12\le r\le\phi$, and put $\hat q=e^{-t/(ph)}=e^{-p/r}$.  We show that
+$m\le r\hat q$.
+
+Let $x$ be a state where $g$ is largest, $\varphi_j=f_j(x)$ and
+$H(y)=\E_yH_x=G(x,x)-G(y,x)\le h$.  The functions $1-\one_A$ and $a+m-g$ are nonnegative and
+have the means $b$ and $m$.  Hence
+\begin{align*}
+ 0&\le\E_\pi[(1-\one_A)(h-H)]=bh-b\,G(x,x)-\sum_j\frac{c_j\varphi_j}{\lambda_j},\\
+ 0&\le\E_\pi[(a+m-g)(h-H)]=mh-m\,G(x,x)-\sum_j\frac{c_jq_j\varphi_j}{\lambda_j}.
+\end{align*}
+Let $\sigma_1,\sigma_2\ge0$ be not both $0$, and put $\alpha=\sigma_1m+\sigma_2b$.  We multiply the second line by
+$\sigma_1$ and the first by $\sigma_2$, and add both to $m=\sum_jc_jq_j\varphi_j$.  Since
+$G(x,x)=\sum_j\varphi_j^2/\lambda_j$, this gives
+\begin{equation}\label{eq:square}
+ m\le\alpha h+\sum_j\frac{c_j\varphi_j(\lambda_jq_j-\sigma_1q_j-\sigma_2)-\alpha\varphi_j^2}{\lambda_j}
+ \le\alpha h+\sum_j\frac{c_j^2(\lambda_jq_j-\sigma_1q_j-\sigma_2)^2}{4\alpha\lambda_j}.
+\end{equation}
+Now let
+\[
+ \eta=\frac{r(2r-1)}{p^2},\qquad\theta=1-\eta,\qquad
+ \sigma_1=\frac\theta{(1+r)h},\qquad\sigma_2=\frac{\eta\,\hat q}{(1+r)h},\qquad
+ \kappa=\frac{r\hat q}{(1+r)\sqrt{ph}} .
+\]
+Since $r^2+r\le1$, we have $0\le\eta\le1$.
+
+\begin{lemma}\label{lem:form}
+For every $\lambda\ge2/h$ we have
+$|\lambda e^{-\lambda t}-\sigma_1e^{-\lambda t}-\sigma_2|\le2\kappa\sqrt\lambda$.
+\end{lemma}
+
+\begin{proof}
+Put $\lambda=\frac{v^2}{ph}$ with $v>0$.  Then $v^2\ge2p$ and $\lambda t=v^2p/r$.  After
+multiplication by $(1+r)h/\hat q$ the claim reads
+\begin{equation}\label{eq:v}
+ \Bigl|\Bigl(\frac{(1+r)v^2}p-\theta\Bigr)e^{-(v^2-1)p/r}-\eta\Bigr|\le\frac{2rv}p .
+\end{equation}
+Since $\frac{(1+r)v^2}p\ge2(1+r)>\theta$, the expression between the bars is at least $-\eta\ge-1$,
+while $\frac{2rv}p\ge2r\sqrt{2/p}\ge2$.  So we only have to show that
+$D(v)\,e^{-(v^2-1)p/r}\le N(v)$, where
+\[
+ N(v)=2rv+p\eta,\qquad D(v)=(1+r)v^2-p+p\eta .
+\]
+Both are positive for $v^2\ge2p$.  Let $\Phi(v)=\ln N(v)-\ln D(v)+(v^2-1)\frac pr$.  As
+$N(1)=D(1)$, we have $\Phi(1)=0$.  With $p=1-r$ and $p^2\eta=r(2r-1)$ one finds
+\[
+ \tfrac r2\,N(v)D(v)\,\Phi'(v)=r^2D(v)-r(1+r)\,v\,N(v)+p\,v\,N(v)D(v)=(v-1)\,C(v),
+\]
+where
+\[
+ C(v)=2pr(1+r)v^3+r(1+r)v^2+r(r^2+2r-1)v+\frac{r^2(1-r-r^2)}p .
+\]
+For $\frac12\le r\le\phi$ all coefficients of $C$ are nonnegative.  So $\Phi$ is smallest at
+$v=1$, and $\Phi\ge0$.
+\end{proof}
+
+By \eqref{eq:square}, Lemma~\ref{lem:form} and $\sum_jc_j^2=ab$ we have
+$m\le\alpha h+\kappa^2ab/\alpha$.  Put $m=\mu\hat q$ and $\omega=\theta\mu+\eta b$.  Then
+$\alpha=\frac{\omega\hat q}{(1+r)h}$, and after multiplication by $(1+r)\omega/\hat q$ the
+inequality reads
+\begin{equation}\label{eq:F}
+ F(\mu,b)=\omega^2-(1+r)\mu\,\omega+\frac{r^2}p\,b(1-b)\ge0 .
+\end{equation}
+Suppose that $\mu>r$.  We have
+\[
+ \frac{\partial F}{\partial\mu}=-2\theta(1+r-\theta)\mu+(2\theta-1-r)\,\eta b .
+\]
+This is negative whenever $\mu\ge r$ and $0<b<1$.  If $2\theta\le1+r$, this is clear, also for
+$\theta=0$, where $\eta=1$.  If $2\theta>1+r$, then the first term is at most
+$-(1+r)(r+\eta)r\le-\frac34(\frac12+\eta)$ and the second is at most
+$(1-r)\eta\le\frac12\eta$.  Hence $F(\mu,b)<F(r,b)$.  On the other hand, the choice of $\eta$ gives
+\[
+ F(r,b)=-\Bigl(\frac{r^2}p-\eta^2\Bigr)(b-r)^2,\qquad
+ \frac{\eta^2p}{r^2}=\frac{(2r-1)^2}{(1-r)^3}\le1 .
+\]
+The last inequality holds because the quotient increases in $r$ and is equal to $1$ for $r=\phi$, where
+$2\phi-1=\phi^3$ and $1-\phi=\phi^2$.  So $F(\mu,b)<0$, which contradicts \eqref{eq:F}.  Therefore
+$\mu\le r$, that is, $m\le(1-p)e^{-t/(ph)}$.  This proves \eqref{eq:dh}.
+
+\subsection{Discrete time}\label{sec:disc}
+
+Let $P$ be as in Remark~\ref{rem:disc}, with eigenvalues $1=\beta_1>\beta_2\ge\dots\ge\beta_n\ge0$,
+and put $\lambda_j=1-\beta_j$.  The mean hitting times of the discrete chain solve the same
+equations as those of the chain with generator $P-I$, so \eqref{eq:hit} and
+Lemma~\ref{lem:gap} hold for them, and \eqref{eq:spec} holds for $P^t$ with $q_j=\beta_j^t$.
+We now have
+\[
+ 0\le q_j\le e^{-\lambda_jt},
+\]
+and the proofs above need no more than this.  In Section~\ref{sec:hit} and for \eqref{eq:L2} we use
+$q_j\ge0$, and at the end the quantities $\lambda_jq_j$, $(h\lambda_j-1)q_j$, $\frac{1-p}pq_j$ and
+$\lambda_jq_j^2$ only become larger if $q_j$ is replaced by $e^{-\lambda_jt}$.  In
+Section~\ref{sec:dT} we have $\lambda_j\le\frac1t\ln\frac1{q_j}$ when $q_j>0$, so that the third
+relation in \eqref{eq:one} remains true, and $q\le e^{-4t/T}$.  In Section~\ref{sec:dh} we
+need \eqref{eq:v}, or rather Lemma~\ref{lem:form}, with $q_j$ in place of $e^{-\lambda t}$ for
+$\lambda=\lambda_j$.  Since $\lambda_j\ge2/h>\sigma_1$,
+\[
+ -\sigma_2\le(\lambda_j-\sigma_1)q_j-\sigma_2\le(\lambda_j-\sigma_1)e^{-\lambda_jt}-\sigma_2
+ \le2\kappa\sqrt{\lambda_j},
+\]
+and $\sigma_2\le2\kappa\sqrt{\lambda_j}$ by the proof of the lemma.\qed
+
+\section{The ranges of \texorpdfstring{$t$}{t}}\label{sec:range}
+
+We prove Theorem~\ref{thm:range} by a small change of the chains with two states.  Let
+$0<p\le\frac12$ and $0<\theta<1$.  For small $\delta>0$ we consider the chain on the path
+$a,b,z$ with
+\[
+ \pi_a=p-\delta,\quad\pi_b=\delta,\quad\pi_z=1-p,\qquad
+ \pi_aQ(a,b)=\frac1\theta,\quad\pi_bQ(b,z)=\frac1{1-\theta} .
+\]
+As $\delta\to0$ it turns into the chain \eqref{eq:two} with $\lambda=\frac1{p(1-p)}$ and
+$T=1$.  In this section $O(\delta^2)$ is meant for fixed $p$ and $\theta$, uniformly for $t$
+in compact subsets of $(0,\infty)$.
+
+\emph{Hitting times.}  On a path the mean time to go from a state $x$ to its neighbour $y$ is
+the stationary mass of the side of $x$, divided by $\pi_xQ(x,y)$.  So
+\[
+ \E_aH_b=(p-\delta)\theta,\quad\E_bH_a=(1-p+\delta)\theta,\quad
+ \E_bH_z=p(1-\theta),\quad\E_zH_b=(1-p)(1-\theta),
+\]
+and therefore, for small $\delta$,
+\begin{equation}\label{eq:pert}
+ T=1,\qquad h=\E_zH_a=1-p+\delta\theta,\qquad
+ M=\E_\pi H_a=(1-p)^2+2\delta\theta(1-p)+O(\delta^2),
+\end{equation}
+where for the last formula we assume that $p<\frac12$.
+
+\emph{Eigenvalues.}  An eigenfunction $f$ for $\lambda_2$ is monotone along the path.  We take
+$f(a)-f(z)=1$.  Then $|f|\le1$, because $f$ has the mean $0$.  At $a$ and at $z$ the equation
+$-Qf=\lambda_2f$ reads
+\[
+ f(a)-f(b)=\theta\lambda_2\pi_af(a),\qquad f(b)-f(z)=-(1-\theta)\lambda_2\pi_zf(z) .
+\]
+Since $\pi_af(a)+\delta f(b)+\pi_zf(z)=0$, we get
+\[
+ (1-\delta)f(a)=1-p-\delta f(b),\qquad
+ \frac1{\lambda_2}=-\pi_zf(z)-\delta\theta f(b),
+\]
+the second by adding the two equations.  This shows first that $f(a)=1-p+O(\delta)$,
+$f(z)=-p+O(\delta)$ and $\lambda_2=\lambda+O(\delta)$, then that $f(b)=1-p-\theta+O(\delta)$,
+and then that
+\[
+ f(a)=1-p+\delta\theta+O(\delta^2),\quad f(z)=-p+\delta\theta+O(\delta^2),\quad
+ \lambda_2=\lambda+\lambda^2\delta\theta(2-2p-\theta)+O(\delta^2).
+\]
+With $\xi=f(a)-f(b)-\theta=O(\delta)$ we have
+\[
+ \lambda_2\,\E_\pi[f^2]=\frac{(f(a)-f(b))^2}\theta+\frac{(f(b)-f(z))^2}{1-\theta}
+ =1+\frac{\xi^2}{\theta(1-\theta)}=1+O(\delta^2).
+\]
+Finally, $\lambda_2+\lambda_3$ is the trace of $-Q$, which is at least
+$Q(b,a)=\frac1{\theta\delta}$, and $f_3(x)^2\le1/\pi_x$.  So $\lambda_3$ contributes only
+$O(\delta^2)$ to $P_t(a,z)$ and $P_t(z,z)$ in \eqref{eq:spec}, and the contribution of
+$\lambda_2$ to $P_t(x,y)/\pi_y$ is $\lambda_2f(x)f(y)e^{-\lambda_2t}(1+O(\delta^2))$.  As
+$f(z)^2-f(a)f(z)=-f(z)$, we obtain
+\begin{align}
+ 1-\frac{P_t(a,z)}{\pi_z}&=e^{-\lambda t}\Bigl(1+\lambda\delta\theta
+ \bigl(1-\theta-\lambda t(2-2p-\theta)\bigr)\Bigr)+O(\delta^2),\label{eq:p1}\\
+ P_t(z,z)-P_t(a,z)&=e^{-\lambda t}\Bigl(1+\lambda\delta\theta
+ \bigl(1-p-\theta-\lambda t(2-2p-\theta)\bigr)\Bigr)+O(\delta^2).\label{eq:p2}
+\end{align}
+The left side of \eqref{eq:p1} is at most $s(t)$, and $1-p$ times it is
+$\pi_z-P_t(a,z)\le d(t)$.  The left side of \eqref{eq:p2} is at most $\dbar(t)$.
+
+In each of the following cases we show that the factor of $\lambda\delta\theta$ is positive if
+$\theta$ is small.  We first fix such a $\theta$ and then choose $\delta$ so small that the term
+$O(\delta^2)$ does not matter.
+
+\emph{The distances $s$ and $\dbar$.}  Let $p=\frac12$, so that $\lambda=4$, and let $t=x=xT$.
+The factor of $\lambda\delta\theta$ is $(1-\theta)(1-4x)$ in \eqref{eq:p1} and
+$\frac12-\theta-4x(1-\theta)$ in \eqref{eq:p2}.  The first is positive if $x<\frac14$, and the
+second is positive for small $\theta$ if $x<\frac18$.
+
+\emph{The distance $d$ and $T$.}  The function $p\mapsto(1-p)\exp(-\frac x{p(1-p)})$ is largest
+on $(0,\frac12]$ where $x=\frac{p^2(1-p)}{1-2p}$.  We take this $p$ and $t=x=xT$.  Then
+$\lambda t=\frac p{1-2p}$, and for $\theta\to0$ the factor of $\lambda\delta\theta$ in
+\eqref{eq:p1} tends to
+\[
+ 1-\frac{2p(1-p)}{1-2p}=\frac{2p^2-4p+1}{1-2p} .
+\]
+This is positive if $p<1-\frac1{\sqrt2}$, that is, if $x<\frac{2-\sqrt2}4$.
+
+\emph{The distance $d$ and $h$ or $M$.}  Let $x<\frac12$.  The functions
+$(1-p)\exp(-\frac xp)$ and $(1-p)\exp(-\frac{(1-p)x}p)$ of $p$ differ only by the factor $e^x$, and
+they are largest on $(0,\frac12]$ where $x=\frac{p^2}{1-p}$.  We take this $p$.  By \eqref{eq:pert},
+for $t=xh$ and for $t=xM$ we have
+\[
+ \lambda t=\frac xp+\lambda\delta\theta x\qquad\text{and}\qquad
+ \lambda t=\frac{(1-p)x}p+2\lambda\delta\theta(1-p)x+O(\delta^2) .
+\]
+We insert this in \eqref{eq:p1}.  To the factor of $\lambda\delta\theta$ we have to add $-x$ and
+$-2(1-p)x$.  For $\theta\to0$ the sums tend to
+\[
+ 1-2(1-p)\frac xp-x=\frac{p^2-3p+1}{1-p}\qquad\text{and}\qquad
+ 1-2(1-p)\frac{(1-p)x}p-2(1-p)x=1-2p .
+\]
+The first is positive if $p<\frac{3-\sqrt5}2$, that is, if $x<\sqrt5-2$, and the second is
+positive because $p<\frac12$.\qed
+
+\medskip
+For the separation shortly before the time $T/4$ there is a simple estimate from both sides.
+
+\begin{proposition}\label{prop:below}
+For $0<x<\frac14$ we have
+\[
+ \frac1{4ex}\Bigl(1-(1-4x)\exp\Bigl(-\frac{4x}{1-4x}\Bigr)\Bigr)\;\le\;\sup s(xT)
+ \;\le\;\frac1{4ex},
+\]
+where the supremum is over all chains.
+\end{proposition}
+
+For $x=0.2$ the two bounds differ by less than $0.4$ percent, and for $x\to\frac14$ their
+difference tends to $0$ faster than any power of $1-4x$.
+
+\begin{proof}
+In the proof of Theorem~\ref{thm:sep} we have seen that
+$s(t)\le\frac T4\max_j\lambda_je^{-\lambda_jt}$, and this is at most $\frac T{4et}$.  For the lower
+bound let $\beta=1-4x$ and take the path $a,b,z$ with $\pi_a=\pi_z=\frac{1-\beta}2$,
+$\pi_b=\beta$ and $\pi_aQ(a,b)=\pi_bQ(b,z)=2$, so that $T=1$.  The functions with the values
+$(1,0,-1)$ and $(\beta,\beta-1,\beta)$ at $a,b,z$ are eigenfunctions with the eigenvalues
+$\frac4{1-\beta}$ and $\frac4{\beta(1-\beta)}$ of $-Q$, and the means of their squares are $1-\beta$ and
+$\beta(1-\beta)$.  By \eqref{eq:spec}
+\[
+ 1-\frac{P_x(a,z)}{\pi_z}=\frac1{1-\beta}\exp\Bigl(-\frac{4x}{1-\beta}\Bigr)
+ -\frac\beta{1-\beta}\exp\Bigl(-\frac{4x}{\beta(1-\beta)}\Bigr)
+ =\frac1{4x}\bigl(e^{-1}-\beta e^{-1/\beta}\bigr),
+\]
+and this is the lower bound.
+\end{proof}
+
+\section*{Computations}
+
+As a test of Theorem~\ref{thm:main} we compared the two sides of the first inequality in
+\eqref{eq:main} in arithmetic with $50$ digits for $9{,}955$ random reversible chains with $2$ to
+$6$ states, each at five times.  With $c=t_4/4$, the largest value of $\dbar(c\tau_0)$ was $0.36787936$, for a chain with
+five states, and $1/e=0.36787944\ldots$.  We also let a program climb towards large values of
+$s(x\tau_0)$ and $\dbar(x\tau_0)$ for chains with $3$ to $5$ states and four values of $x$; it
+tried about $140{,}000$ chains and came within $10^{-4}$ of the bound each time.  The formulas in
+the proofs of Lemmas~\ref{lem:MW} and~\ref{lem:T} were compared with numerical values in arithmetic
+with $40$ or more digits, for about $1{,}600$ and $1{,}200$ random cases.
+
+For Theorems~\ref{thm:unif}, \ref{thm:sep} and~\ref{thm:tv} we computed the ratio of the two sides,
+again with a program that climbs towards large ratios, for more than three million chains with $2$
+to $6$ states and several times each.  The largest ratios were $1.000000$, up to rounding errors,
+and none was larger.  In discrete time we tried $2.7$ million pairs of a matrix $P$ with
+nonnegative eigenvalues and a time $t$.  The algebra in Section~\ref{sec:dh} was also checked with a
+computer algebra system, and the expansions in Section~\ref{sec:range} were compared with the
+exact values for $25$ chains in arithmetic with $60$ digits.  The proofs do not depend on these
+tests.
+
+\section*{Formal proofs}
+
+All theorems, corollaries and propositions of this paper have also been proved in the proof
+assistant Lean~4 with its library Mathlib, for chains in continuous time.  So have the
+formulas~\eqref{eq:two}, the statement after Theorem~\ref{thm:tv} that every bound is an equality for a
+chain with two states, and all lemmas except Lemma~\ref{lem:cross}, which the formal proofs do not
+need.  The formal statements are about the random processes themselves: the hitting times are those
+of the paths of the chain, and it is proved that $e^{tQ}$ gives the law of the chain at time~$t$.
+The statements were translated into Lean twice, independently, and both versions are proved.  No
+axioms are used beyond the three standard ones of Lean, and a second, independent checker (nanoda)
+has accepted the proofs.  They build on the formal proofs for \cite{Loe}.  The files, and the programs
+for the tests described above, are at
+\href{https://github.com/ZackaryLoevseth/mixing-hitting-lean}{github.com/ZackaryLoevseth/mixing-hitting-lean}.
+Everything else is not formalized, in particular the results in discrete time (Remark~\ref{rem:disc} and
+Section~\ref{sec:disc}), the observation after Theorem~\ref{thm:main} that the suprema are in general
+not attained, the formulas after Theorem~\ref{thm:unif}, what Table~\ref{tab} adds to the theorems, the
+other remarks, and the decimals, except that $1.0879981719<t_4/4<1.0879981720$.
+
+\section*{Use of AI tools}
+
+I designed the AI orchestration, including the instructions and verification steps used throughout
+the research.  Anthropic's Claude found the results and the proofs, except for
+Proposition~\ref{prop:below}, which OpenAI's GPT found, and wrote the text and the programs.  GPT and
+Google's Gemini each checked the proofs of all theorems and recomputed the constants with programs of
+their own, and GPT pointed out the papers \cite{AHT} and \cite{LSS}.  Gemini also reviewed the
+introduction and what it says about \cite{VV}, in a copy with two deliberate errors, and found both.  GPT also wrote the formal proofs
+in Lean, except that of Lemma~\ref{lem:MW}, which is Claude's.  The two translations of the statements
+into Lean are by two GPT models.  Claude compared both with the paper and checked the formal proofs on
+another machine.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+
+\bibitem{AHT}
+E.~Abbe, S.-L.~Huang and E.~Telatar,
+Proof of the outage probability conjecture for MISO channels,
+\emph{IEEE Trans. Inform. Theory} 59(5) (2013), 2596--2602.
+\href{https://doi.org/10.1109/TIT.2013.2240762}{doi:10.1109/TIT.2013.2240762}.
+
+\bibitem{Ald}
+D.~Aldous,
+Some inequalities for reversible Markov chains,
+\emph{J. London Math. Soc. (2)} 25(3) (1982), 564--576.
+\href{https://doi.org/10.1112/jlms/s2-25.3.564}{doi:10.1112/jlms/s2-25.3.564}.
+
+\bibitem{AF}
+D.~Aldous and J.~A.~Fill,
+\emph{Reversible Markov Chains and Random Walks on Graphs},
+unfinished monograph, recompiled version 2014,
+\url{https://www.stat.berkeley.edu/~aldous/RWG/book.html}.
+
+\bibitem{DSC}
+P.~Diaconis and L.~Saloff-Coste,
+Separation cut-offs for birth and death chains,
+\emph{Ann. Appl. Probab.} 16(4) (2006), 2098--2122.
+\href{https://doi.org/10.1214/105051606000000501}{doi:10.1214/105051606000000501}.
+
+\bibitem{Fil09a}
+J.~A.~Fill,
+The passage time distribution for a birth-and-death chain: strong stationary duality
+gives a first stochastic proof,
+\emph{J. Theoret. Probab.} 22(3) (2009), 543--557.
+\href{https://doi.org/10.1007/s10959-009-0235-5}{doi:10.1007/s10959-009-0235-5}.
+
+\bibitem{Fil09b}
+J.~A.~Fill,
+On hitting times and fastest strong stationary times for skip-free and more
+general chains,
+\emph{J. Theoret. Probab.} 22(3) (2009), 587--600.
+\href{https://doi.org/10.1007/s10959-009-0233-7}{doi:10.1007/s10959-009-0233-7}.
+
+\bibitem{He}
+Z.~He,
+Kemeny time versus pairwise mixing, and a sharp relaxation bound for stationary
+stopping,
+World Research State, 12 December 2026.
+\href{https://worldresearchstate.com/research/papers/WRS-P007876/v/1/}{WRS-P007876}.
+
+\bibitem{Her}
+J.~Hermon,
+Some inequalities for reversible Markov chains and branching random walks via spectral
+optimization,
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} 58(3) (2022), 1650--1668.
+\href{https://doi.org/10.1214/21-AIHP1208}{doi:10.1214/21-AIHP1208}.
+
+\bibitem{Jer}
+D.~Jerison,
+General mixing time bounds for finite Markov chains via the absolute spectral gap,
+preprint, 2013.
+\href{https://arxiv.org/abs/1310.8021}{arXiv:1310.8021}.
+
+\bibitem{LSS}
+D.~Lenz, M.~Schmidt and P.~Stollmann,
+Metric Poincar\'e type inequalities and lower bounds on the infimum of the spectrum for graphs,
+preprint, 2018, version~2, 2026.
+\href{https://arxiv.org/abs/1801.09279v2}{arXiv:1801.09279v2}.
+
+\bibitem{LP}
+D.~A.~Levin and Y.~Peres,
+\emph{Markov Chains and Mixing Times}, second edition, with contributions by
+E.~L.~Wilmer, American Mathematical Society, Providence, 2017.
+\href{https://doi.org/10.1090/mbk/107}{doi:10.1090/mbk/107}.
+
+\bibitem{Loe}
+Z.~Loevseth,
+The mean coalescence time of reversible random walks is less than the maximal commute time,
+Hexagon preprint, 2026, version~2.
+\href{https://hexagonmath.org/2612.06349}{hexagon:2612.06349}.
+
+\bibitem{Mat}
+P.~Matthews,
+Strong stationary times and eigenvalues,
+\emph{J. Appl. Probab.} 29(1) (1992), 228--233.
+\href{https://doi.org/10.2307/3214809}{doi:10.2307/3214809}.
+
+\bibitem{MW}
+C.~A.~Micchelli and R.~A.~Willoughby,
+On functions which preserve the class of Stieltjes matrices,
+\emph{Linear Algebra Appl.} 23 (1979), 141--156.
+\href{https://doi.org/10.1016/0024-3795(79)90098-3}{doi:10.1016/0024-3795(79)90098-3}.
+
+\bibitem{Mic}
+L.~Miclo,
+On absorption times and Dirichlet eigenvalues,
+\emph{ESAIM Probab. Stat.} 14 (2010), 117--150.
+\href{https://doi.org/10.1051/ps:2008037}{doi:10.1051/ps:2008037}.
+
+\bibitem{RSY}
+Y.~Rinott, M.~Scarsini and Y.~Yu,
+A Colonel Blotto gladiator game,
+\emph{Math. Oper. Res.} 37(4) (2012), 574--590.
+\href{https://doi.org/10.1287/moor.1120.0550}{doi:10.1287/moor.1120.0550}.
+
+\bibitem{Shm}
+Y.~Shmalo,
+The variation threshold, Kemeny's constant and stationary times of reversible Markov
+chains,
+preprint, 13 October 2026, revised 12 November 2026, Zenodo.
+\href{https://doi.org/10.5281/zenodo.24069928}{doi:10.5281/zenodo.24069928}.
+
+\bibitem{SB}
+G.~J.~Sz\'ekely and N.~K.~Bakirov,
+Extremal probabilities for Gaussian quadratic forms,
+\emph{Probab. Theory Related Fields} 126(2) (2003), 184--202.
+\href{https://doi.org/10.1007/s00440-003-0262-6}{doi:10.1007/s00440-003-0262-6}.
+
+\bibitem{VV}
+A.~V\'azquez Velasco,
+The sharp mixing profile at a fixed Kemeny time,
+result S0190 of the collection \emph{kiwi-math-slopdrop}, 22 December 2026.
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fc2798fcda4a6699d6183de24ca9ae295fe6b175/results/analysis-probability-and-optimization/s0190-aldous-fill-kemeny-sharp-mixing-profile/PROOF.md}{github.com/aadrianvv/kiwi-math-slopdrop},
+commit \texttt{fc2798f}.
+
+\end{thebibliography}
+
+\end{document}
