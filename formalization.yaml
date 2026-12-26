@@ -30,7 +30,7 @@ project:
     The random process is built explicitly, from its jumps and exponential waiting times, and the hitting
     times are those of its paths. The distances are defined with the matrix exp(tQ), and it is proved that
     this matrix gives the law of the process at time t. The compared statements are the theorems and
-    corollaries in the introduction of the paper in the folder paper/, for continuous time, its
+    corollaries in the introduction of the paper, hexagonmath.org/2612.08757, for continuous time, its
     Proposition 7.1, and two checks of the definitions.
   authors:
     - "Zackary Loevseth"
@@ -46,9 +46,9 @@ sources:
   - title: "Best constants between mixing times and hitting times of reversible Markov chains"
     authors:
       - "Zackary Loevseth"
-    id: "https://github.com/ZackaryLoevseth/mixing-hitting-lean/blob/b62d0b1142c2feecc2cab7a674873e37e08980fe/paper/mixing-hitting.pdf"
+    id: "https://hexagonmath.org/2612.08757"
     type: paper
-    location: "Folder paper/ of this repository, December 2026, 19 pages"
+    location: "Hexagon 2612.08757, December 2026, 19 pages; also in the folder paper/ of this repository"
     relationship: formalizes
     note: >-
       The statements have the numbers of this paper. It is not peer reviewed. Its introduction says what

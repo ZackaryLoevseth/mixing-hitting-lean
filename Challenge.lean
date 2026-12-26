@@ -5,8 +5,8 @@ public import Mathlib
 /-!
 # Best constants between mixing times and hitting times of reversible Markov chains
 
-The theorems of the paper in `paper/`, with its numbers, for chains in continuous time, and all
-definitions that they need.  `Solution.lean` proves them with the library `Mixing`.
+The theorems of hexagonmath.org/2612.08757, for chains in continuous time, and all definitions that
+they need.  The numbers are the paper's.  `Solution.lean` proves them with the library `Mixing`.
 
 Four distances from equilibrium at time `t`: `C.d t` is the total variation distance to the
 stationary law `π`, `C.dbar t` the one between two starting points, `C.sep t` the separation, and
