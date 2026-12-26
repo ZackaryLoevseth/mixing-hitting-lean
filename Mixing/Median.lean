@@ -1,4 +1,9 @@
-import Mixing.PoissonBounds
+module
+
+public import Mixing.PoissonBounds
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

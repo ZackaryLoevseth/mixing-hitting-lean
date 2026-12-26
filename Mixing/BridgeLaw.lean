@@ -1,4 +1,9 @@
-import Mixing.BridgeOptimal
+module
+
+public import Mixing.BridgeOptimal
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory
 namespace Mixing.Bridge

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MixingHitting.transition_law",
+    "MixingHitting.kemeny_identity",
+    "MixingHitting.theorem_1_1",
+    "MixingHitting.theorem_1_2",
+    "MixingHitting.corollary_1_3",
+    "MixingHitting.two_states",
+    "MixingHitting.theorem_1_4",
+    "MixingHitting.theorem_1_5",
+    "MixingHitting.theorem_1_6",
+    "MixingHitting.bounds_attained",
+    "MixingHitting.theorem_1_7",
+    "MixingHitting.corollary_1_8",
+    "MixingHitting.proposition_7_1"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

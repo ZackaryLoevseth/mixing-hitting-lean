@@ -1,4 +1,9 @@
-import Mixing.Levels
+module
+
+public import Mixing.Levels
+
+@[expose] public section
+
 noncomputable section
 open Finset Filter
 open scoped Topology

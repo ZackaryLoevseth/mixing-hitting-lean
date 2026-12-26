@@ -1,4 +1,9 @@
-import Mixing.CommuteMoments
+module
+
+public import Mixing.CommuteMoments
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

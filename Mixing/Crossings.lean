@@ -1,4 +1,9 @@
-import Mixing.ZeroSigns
+module
+
+public import Mixing.ZeroSigns
+
+@[expose] public section
+
 noncomputable section
 open Set Filter
 open scoped Topology

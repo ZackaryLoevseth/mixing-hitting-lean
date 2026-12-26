@@ -1,4 +1,9 @@
-import Mixing.WaitBound
+module
+
+public import Mixing.WaitBound
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory
 open scoped ENNReal
@@ -62,7 +67,7 @@ theorem reached_law (α : ℕ → C.V) (n : ℕ) (t : ℝ) (ht : 0 ≤ t) :
   apply iff_of_eq
   congr 1
   refine sum_congr rfl fun i _ => ?_
-  simp only [Coal.wait,Coal.walkRate_univ,spanAt,← div_eq_inv_mul,
+  simp only [Coal.walkRate_univ,spanAt,← div_eq_inv_mul,
     ENNReal.ofReal_div_of_pos (C.total_pos _)]
 
 theorem visit_law (α : ℕ → C.V) (n : ℕ) (y : C.V) (t : ℝ) (ht : 0 ≤ t) :

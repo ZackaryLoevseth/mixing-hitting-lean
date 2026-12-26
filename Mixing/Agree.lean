@@ -1,4 +1,9 @@
-import Mixing.BridgeLaw
+module
+
+public import Mixing.BridgeLaw
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 open Bridge

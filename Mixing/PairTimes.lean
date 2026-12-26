@@ -1,4 +1,9 @@
-import Mixing.PairBase
+module
+
+public import Mixing.PairBase
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain.PairData

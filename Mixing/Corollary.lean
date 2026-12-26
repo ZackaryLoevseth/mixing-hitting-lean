@@ -1,4 +1,9 @@
-import Mixing.MixMinimum
+module
+
+public import Mixing.MixMinimum
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 

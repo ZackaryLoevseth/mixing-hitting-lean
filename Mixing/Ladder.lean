@@ -1,4 +1,9 @@
-import Mixing.Anchor
+module
+
+public import Mixing.Anchor
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix
 namespace Mixing.Ladder

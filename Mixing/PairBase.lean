@@ -1,4 +1,9 @@
-import Mixing.VariationH
+module
+
+public import Mixing.VariationH
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

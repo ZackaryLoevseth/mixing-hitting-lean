@@ -1,4 +1,8 @@
-import Mixing.AhtMax
+module
+
+public import Mixing.AhtMax
+
+@[expose] public section
 
 noncomputable section
 open Finset MeasureTheory

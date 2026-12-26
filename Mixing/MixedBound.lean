@@ -1,4 +1,9 @@
-import Mixing.Crossings
+module
+
+public import Mixing.Crossings
+
+@[expose] public section
+
 noncomputable section
 open Finset Filter
 open scoped Topology

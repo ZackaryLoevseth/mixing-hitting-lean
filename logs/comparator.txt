@@ -1,0 +1,11 @@
+GitHub Actions run 52021302252, 26 December 2026, commit 8ee9db2, scripts/verify-comparator.sh, after the build:
+
+Running con-ron kernel on solution
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 55153 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

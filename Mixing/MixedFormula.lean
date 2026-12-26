@@ -1,4 +1,9 @@
-import Mixing.Moments
+module
+
+public import Mixing.Moments
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Mixing.AHT

@@ -1,4 +1,9 @@
-import Mixing.BothBounds
+module
+
+public import Mixing.BothBounds
+
+@[expose] public section
+
 noncomputable section
 open Set Filter
 open scoped Topology

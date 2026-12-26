@@ -1,4 +1,9 @@
-import Mixing.Relabel
+module
+
+public import Mixing.Relabel
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Bridge

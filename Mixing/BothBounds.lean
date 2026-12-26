@@ -1,4 +1,9 @@
-import Mixing.MixedBound
+module
+
+public import Mixing.MixedBound
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Mixing

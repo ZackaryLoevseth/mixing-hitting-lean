@@ -1,4 +1,9 @@
-import Mixing.WeightedLaw
+module
+
+public import Mixing.WeightedLaw
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Mixing.Chain

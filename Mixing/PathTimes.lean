@@ -1,4 +1,9 @@
-import Mixing.ThreePath
+module
+
+public import Mixing.ThreePath
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.PathData

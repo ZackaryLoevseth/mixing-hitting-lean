@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A theorem of Micchelli and Willoughby
@@ -18,6 +20,8 @@ place of the contour integral and with a proof of the interlacing of the eigenva
 
 Lean proof by Claude, 25 December 2026.
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

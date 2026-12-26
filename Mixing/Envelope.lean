@@ -1,4 +1,9 @@
-import Mixing.Diagonal
+module
+
+public import Mixing.Diagonal
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 

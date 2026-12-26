@@ -1,4 +1,9 @@
-import Mixing.Ladder
+module
+
+public import Mixing.Ladder
+
+@[expose] public section
+
 noncomputable section
 open Matrix Finset
 namespace Mixing.Ladder

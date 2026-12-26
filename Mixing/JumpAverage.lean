@@ -1,4 +1,9 @@
-import Mixing.VisitLaw
+module
+
+public import Mixing.VisitLaw
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory
 open scoped ENNReal

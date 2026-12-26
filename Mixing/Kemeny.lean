@@ -1,4 +1,9 @@
-import Mixing.Agree
+module
+
+public import Mixing.Agree
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 

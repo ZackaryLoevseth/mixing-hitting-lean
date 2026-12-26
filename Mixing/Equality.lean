@@ -1,4 +1,9 @@
-import Mixing.PeakAttain
+module
+
+public import Mixing.PeakAttain
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 

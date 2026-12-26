@@ -1,4 +1,9 @@
-import Mixing.StrictErlang
+module
+
+public import Mixing.StrictErlang
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

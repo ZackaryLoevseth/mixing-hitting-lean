@@ -1,4 +1,9 @@
-import Mixing.LimitTime
+module
+
+public import Mixing.LimitTime
+
+@[expose] public section
+
 noncomputable section
 open Matrix Finset Filter
 open scoped Matrix.Norms.Operator Topology

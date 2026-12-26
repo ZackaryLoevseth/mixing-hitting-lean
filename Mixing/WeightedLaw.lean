@@ -1,4 +1,9 @@
-import Mixing.Prefixes
+module
+
+public import Mixing.Prefixes
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset
 namespace Mixing

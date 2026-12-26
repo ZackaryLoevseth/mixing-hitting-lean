@@ -1,4 +1,9 @@
-import Mixing.Equality
+module
+
+public import Mixing.Equality
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

@@ -1,4 +1,9 @@
-import Mixing.Erlang
+module
+
+public import Mixing.Erlang
+
+@[expose] public section
+
 noncomputable section
 open Finset Filter Topology
 namespace Mixing

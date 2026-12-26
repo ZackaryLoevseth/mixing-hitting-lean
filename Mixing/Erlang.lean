@@ -1,4 +1,9 @@
-import Mixing.SumLaw
+module
+
+public import Mixing.SumLaw
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Mixing

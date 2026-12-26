@@ -1,4 +1,9 @@
-import Mixing.PathDerivative
+module
+
+public import Mixing.PathDerivative
+
+@[expose] public section
+
 noncomputable section
 open Filter Finset
 open scoped Topology

@@ -1,4 +1,8 @@
-import Mixing.Smoothing
+module
+
+public import Mixing.Smoothing
+
+@[expose] public section
 
 noncomputable section
 open Finset MeasureTheory

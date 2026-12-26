@@ -1,4 +1,9 @@
-import Mixing.Semigroup
+module
+
+public import Mixing.Semigroup
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix
 namespace Mixing.Chain

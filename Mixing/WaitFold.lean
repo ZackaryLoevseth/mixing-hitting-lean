@@ -1,4 +1,9 @@
-import Mixing.FirstTransition
+module
+
+public import Mixing.FirstTransition
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory
 open scoped ENNReal

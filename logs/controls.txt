@@ -1,0 +1,14 @@
+GitHub Actions run 52021302252, 26 December 2026, commit 8ee9db2, python3 scripts/controls.py:
+
+Challenge.lean as it is                                 accepted: Your solution is okay!
+Theorem 1.1: nothing about the separation               refused: error: Challenge and solution theorem statement do not match: 'MixingHitting.theorem_1_1'
+Theorem 1.2: t_5 / 5 instead of t_4 / 4                 refused: error: Challenge and solution theorem statement do not match: 'MixingHitting.theorem_1_2'
+Theorem 1.5: from T / 5 on                              refused: error: Challenge and solution theorem statement do not match: 'MixingHitting.theorem_1_5'
+Theorem 1.7: before 1/7                                 refused: error: Challenge and solution theorem statement do not match: 'MixingHitting.theorem_1_7'
+Kemeny's constant without the second mass               refused: error: Const does not match between challenge and target 'Coal.kemenyTime'
+separation with the mass of the start                   refused: error: Const does not match between challenge and target 'Mixing.Chain.sep'
+chains that need not be irreducible                     refused: error: Const does not match between challenge and target 'Mixing.Chain.mk'
+only a comment changed                                  accepted: Your solution is okay!
+false proof of the theorem, Lean                        refused: Lean default kernel rejected the solution
+false proof of the theorem, nanoda                      refused: nanoda kernel rejected the solution
+false proof of the theorem, con-ron                     refused: con-ron kernel rejected the solution

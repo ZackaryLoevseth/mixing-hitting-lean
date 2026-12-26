@@ -1,4 +1,9 @@
-import Mixing.SharpKemeny
+module
+
+public import Mixing.SharpKemeny
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

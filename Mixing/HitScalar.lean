@@ -1,4 +1,9 @@
-import Mixing.VariationT
+module
+
+public import Mixing.VariationT
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 

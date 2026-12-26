@@ -1,4 +1,9 @@
-import Mixing.PairTimes
+module
+
+public import Mixing.PairTimes
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

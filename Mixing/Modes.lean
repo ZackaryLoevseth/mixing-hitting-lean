@@ -1,5 +1,10 @@
-import Mixing.Basis
-import Mixing.Resistance
+module
+
+public import Mixing.Basis
+public import Mixing.Resistance
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

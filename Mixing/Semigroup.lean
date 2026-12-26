@@ -1,4 +1,9 @@
-import Mixing.Gap
+module
+
+public import Mixing.Gap
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix
 namespace Mixing.Chain

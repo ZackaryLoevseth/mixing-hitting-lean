@@ -1,4 +1,9 @@
-import Mixing.ModeShift
+module
+
+public import Mixing.ModeShift
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory Filter
 open scoped Topology

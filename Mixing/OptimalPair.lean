@@ -1,4 +1,9 @@
-import Mixing.Transfer
+module
+
+public import Mixing.Transfer
+
+@[expose] public section
+
 noncomputable section
 open Finset Filter MeasureTheory
 open scoped Topology

@@ -1,4 +1,9 @@
-import Mixing.PathWitness
+module
+
+public import Mixing.PathWitness
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing.PathData
 

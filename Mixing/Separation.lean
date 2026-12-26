@@ -1,4 +1,9 @@
-import Mixing.Decay
+module
+
+public import Mixing.Decay
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

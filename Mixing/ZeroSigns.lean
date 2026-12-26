@@ -1,4 +1,9 @@
-import Mixing.MixedDerivative
+module
+
+public import Mixing.MixedDerivative
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing.AHT
 

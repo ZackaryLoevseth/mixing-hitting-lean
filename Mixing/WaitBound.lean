@@ -1,4 +1,9 @@
-import Mixing.WaitFold
+module
+
+public import Mixing.WaitFold
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory
 open scoped ENNReal
