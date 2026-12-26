@@ -1,6 +1,6 @@
 # Lean proofs for "Best constants between mixing times and hitting times of reversible Markov chains"
 
-The paper is in [paper/](paper/) (19 pages, December 2026), and it will be linked here as soon as it is public on Hexagon. The numbers of theorems below are the paper's.
+The paper is public at https://hexagonmath.org/2612.08757 (19 pages, December 2026, not peer reviewed), and a copy is in [paper/](paper/). The numbers of theorems below are the paper's.
 
 Every theorem, corollary and proposition of the paper is proved here in Lean 4 with Mathlib, for the Markov chain itself in continuous time: exponential waiting times, first hitting times as integrals over paths, and exp(tQ) as the law of the chain at time t. There is no `sorry` and no extra hypothesis, and the only axioms are Lean's three standard ones (`propext`, `Classical.choice`, `Quot.sound`).
 
