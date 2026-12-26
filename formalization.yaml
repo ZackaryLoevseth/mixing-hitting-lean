@@ -1,0 +1,334 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Best constants between mixing times and hitting times of reversible Markov chains"
+  description: >-
+    A finite irreducible reversible Markov chain in continuous time approaches its stationary law. This
+    project proves best possible bounds for its distance from equilibrium at time t by mean hitting
+    times. The distances are the total variation distance d(t) to the stationary law, the total
+    variation distance dbar(t) between two starting points, the separation s(t) and the uniform distance
+    u(t). The parameters are the largest mean hitting time h, the largest mean hitting time M after a
+    stationary start, the largest mean commute time T, and Kemeny's constant tau_0, the mean time to hit
+    a random state drawn from the stationary law.
+
+    For M, h and T the chains with two states are extremal: d(t) is at most its largest value for chains with two states
+    and the same parameter from the times M/2, (sqrt(5) - 2)h and (2 - sqrt(2))T/4 on, s(t) is at most
+    exp(-4t/T) from T/4 on, dbar(t) is at most exp(-4t/T) from T/8 on, and u(t) satisfies the
+    corresponding bounds for every t > 0. Each of these bounds is attained by a chain with two states, and the bounds for d, dbar
+    and s fail before those times for chains with three states. This gives the best constants for the total
+    variation mixing time in terms of M, h and T for every small enough level.
+
+    For Kemeny's constant the suprema of d(x tau_0), dbar(x tau_0) and s(x tau_0) over all chains with n
+    states are equal to the largest of the probabilities P(G_k > kx), 1 <= k <= n - 1, where G_k is a sum of k
+    independent exponential variables with mean 1. So the best constant between the variation threshold
+    of Aldous and Fill and Kemeny's constant is t_4/4 = 1.087998171..., where P(G_4 > t_4) = 1/e. The first
+    public proof of this part known to the author is by A. Vazquez Velasco (22 December 2026); the proof here was found
+    without knowledge of that one.
+
+    The statements are about the random process itself: it has explicit jump chains and exponential waiting times,
+    hitting times are those of its paths, and it is proved that exp(tQ) gives its law at time t. They are
+    the numbered results of the paper in the folder paper/.
+  authors:
+    - "Zackary Loevseth"
+  responsible_maintainers:
+    - "Zackary Loevseth"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J27, 60E15]
+
+sources:
+  - title: "Best constants between mixing times and hitting times of reversible Markov chains"
+    authors:
+      - "Zackary Loevseth"
+    id: "https://github.com/ZackaryLoevseth/mixing-hitting-lean/blob/b62d0b1142c2feecc2cab7a674873e37e08980fe/paper/mixing-hitting.pdf"
+    type: paper
+    location: "Folder paper/ of this repository, December 2026, 19 pages"
+    relationship: formalizes
+    note: >-
+      The statements have the numbers of this paper. It is not peer reviewed. Its introduction says what
+      was known before.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "The sharp mixing profile at a fixed Kemeny time"
+    authors:
+      - "Adrián Vázquez Velasco"
+    id: "https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fc2798fcda4a6699d6183de24ca9ae295fe6b175/results/analysis-probability-and-optimization/s0190-aldous-fill-kemeny-sharp-mixing-profile/PROOF.md"
+    type: "web post"
+    location: "Result S0190 of the collection kiwi-math-slopdrop, 22 December 2026"
+    relationship: independently-proves
+    note: >-
+      The first public proof known to the author of Theorem 1.1, Theorem 1.2 and the first part of
+      Corollary 1.3. It is a written, AI-assisted proof. It has nothing on h, T, M and the uniform
+      distance. The proof here was found without knowledge of it.
+    license: "CC-BY-4.0"
+    author_endorsement: not-contacted
+  - title: "The variation threshold, Kemeny's constant and stationary times of reversible Markov chains"
+    authors:
+      - "Yitzchak Shmalo"
+    id: "https://doi.org/10.5281/zenodo.24069928"
+    type: paper
+    location: "Preprint, Zenodo, 13 October 2026, revised 12 November 2026"
+    relationship: background
+    note: >-
+      Answers the question of Aldous and Fill below: the variation threshold can be larger than Kemeny's
+      constant, and their ratio comes as close as one likes to t_4/4. The best constant is left open.
+  - title: "Kemeny time versus pairwise mixing, and a sharp relaxation bound for stationary stopping"
+    authors:
+      - "Zixuan He"
+    id: "https://worldresearchstate.com/research/papers/WRS-P007876/v/1/"
+    type: paper
+    location: "World Research State, 12 December 2026"
+    relationship: background
+    note: >-
+      Has a counterexample with three states to the same question. The best constant is left open.
+  - title: "Reversible Markov Chains and Random Walks on Graphs"
+    authors:
+      - "David Aldous"
+      - "James Allen Fill"
+    id: "https://www.stat.berkeley.edu/~aldous/RWG/book.html"
+    type: book
+    location: "Unfinished monograph, recompiled version of 2014, Lemma 4.15 and Open Problem 4.48(a)"
+    relationship: background
+    note: >-
+      Proves that the variation threshold is at most 66 times Kemeny's constant, and asks whether it is at
+      most Kemeny's constant.
+  - title: "General mixing time bounds for finite Markov chains via the absolute spectral gap"
+    authors:
+      - "Daniel Jerison"
+    id: "https://arxiv.org/abs/1310.8021"
+    type: paper
+    location: "arXiv:1310.8021, 2013, Theorem 1.4"
+    relationship: background
+    note: >-
+      The first inequality of Theorem 1.1 is the form in continuous time of this theorem.
+  - title: "Proof of the outage probability conjecture for MISO channels"
+    authors:
+      - "Emmanuel Abbe"
+      - "Shao-Lun Huang"
+      - "Emre Telatar"
+    id: "https://doi.org/10.1109/TIT.2013.2240762"
+    type: paper
+    location: "IEEE Trans. Inform. Theory 59(5) (2013), 2596-2602"
+    relationship: background
+    note: >-
+      The second inequality of Theorem 1.1 is this theorem on weighted sums of exponential variables. It
+      also follows from a theorem of Rinott, Scarsini and Yu (doi:10.1287/moor.1120.0550). The library
+      proves it (Mixing.AHT.abbe_huang_telatar), but it is not one of the compared statements.
+  - title: "On functions which preserve the class of Stieltjes matrices"
+    authors:
+      - "Charles A. Micchelli"
+      - "Ralph A. Willoughby"
+    id: "https://doi.org/10.1016/0024-3795(79)90098-3"
+    type: paper
+    location: "Linear Algebra Appl. 23 (1979), 141-156, Theorem 3.2"
+    relationship: background
+    note: >-
+      The theorem on symmetric matrices behind the first inequality of Theorem 1.1. The library proves it
+      (MicchelliWilloughby.micchelli_willoughby), but it is not one of the compared statements.
+  - title: "Some inequalities for reversible Markov chains and branching random walks via spectral optimization"
+    authors:
+      - "Jonathan Hermon"
+    id: "https://doi.org/10.1214/21-AIHP1208"
+    type: paper
+    location: "Ann. Inst. Henri Poincaré Probab. Stat. 58(3) (2022), 1650-1668, Theorem 1"
+    relationship: background
+    note: >-
+      Bounds the uniform distance by M and the spectral gap. The bound of Theorem 1.4 with M for t >= M,
+      and the bound of Theorem 1.6 with M, follow from it.
+  - title: "Metric Poincaré type inequalities and lower bounds on the infimum of the spectrum for graphs"
+    authors:
+      - "Daniel Lenz"
+      - "Marcel Schmidt"
+      - "Peter Stollmann"
+    id: "https://arxiv.org/abs/1801.09279v2"
+    type: paper
+    location: "arXiv:1801.09279, version 2, 2026, Theorem 3.6"
+    relationship: background
+    note: >-
+      Proves that the spectral gap is at least 4/T, for the resistance metric. The proofs for h and T use
+      this bound, and the library proves it (Mixing.lemma_5_1).
+  - title: "Markov Chains and Mixing Times"
+    authors:
+      - "David A. Levin"
+      - "Yuval Peres"
+    id: "https://doi.org/10.1090/mbk/107"
+    type: book
+    location: "Second edition, American Mathematical Society, 2017, Theorem 10.22 and Remark 10.23"
+    relationship: background
+    note: >-
+      Bounds of the same kind for lazy reversible chains in discrete time. At the level 1/4 the mixing time
+      is at most 2M + 1 for total variation and 4M + 1 for the uniform distance.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Probability/MarkovChain/MeanHittingTime/Mixing.lean"
+    relationship: independent
+    note: >-
+      Proves the bound 2M + 1 of Levin and Peres for the total variation mixing time of lazy reversible
+      chains in discrete time at the level 1/4, and a bound of this kind for every level. These constants
+      are not best possible. Other files of Tau Ceti have the eigenvalue formula for Kemeny's constant, a
+      lower bound for the spectral gap by the largest mean hitting time, and the commute time identity.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Probability/MarkovChain/HittingTimeMixing.lean"
+    relationship: independent
+    note: >-
+      Proves the theorem of Peres and Sousi that the mixing time of a lazy reversible chain in discrete
+      time is comparable with the largest mean hitting time of large sets, up to constants.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Probability/MixingCutoff/SeparationDistance.lean"
+    relationship: independent
+    note: >-
+      Has the separation distance of finite chains in discrete and continuous time and compares it with
+      total variation. It has no bounds by hitting times.
+  - id: "https://github.com/ZackaryLoevseth/coalescence-lean"
+    relationship: builds-on
+    note: >-
+      The folder Coal/ is the part of this library that is needed here: chains in continuous time built
+      from their jumps and waiting times, mean hitting times, commute times and Kemeny's constant.
+
+status:
+  scope: >-
+    Formalized, with the numbers of the paper: Theorems 1.1, 1.2, 1.4, 1.5, 1.6 and 1.7, Corollaries 1.3
+    and 1.8, Proposition 7.1, the formulas (1.5) for chains with two states, and the statement after
+    Theorem 1.6 that every bound is attained. Two more statements check the definitions: exp(tQ) gives the
+    law of the chain at time t, and Kemeny's constant is the mean time from any fixed state to a random
+    one. The lemmas of the paper, except Lemma 4.1, and Proposition 2.2 are theorems of the library, not
+    compared statements. Not formalized: the results in discrete time (Remark 1.11 and the end of Section 6); that the suprema in
+    Theorem 1.1 are in general not attained; Lemma 4.1, which the Lean proofs do not need; the explicit
+    forms of the bounds after Theorem 1.4; what Table 1 adds to the theorems; the other remarks; and all
+    decimals except 1.0879981719 < t_4/4 < 1.0879981720. Infinite chains and chains that are not
+    reversible are not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.3-astra (OpenAI)"]
+      framework: "Codex"
+      tool_setup: >-
+        Codex wrote the definitions and the first translation of the statements (Mixing/Definitions.lean, Mixing/Statements.lean) and all proofs in Mixing, except the
+        theorem of Micchelli and Willoughby.
+      cost:
+        wall_time: "about one day, 25 and 26 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "a laptop with 16 GB of memory"
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude wrote the library Coal, the proof of the theorem of Micchelli and Willoughby, Challenge.lean and Solution.lean and the documentation,
+        and compared the statements with the paper. It also found the results of the paper and their proofs, except Proposition 7.1.
+      cost:
+        wall_time: "about two days, 25 and 26 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "cloud container with 4 CPU cores, no GPU"
+    - method: agent
+      models: ["GPT (OpenAI)", "Gemini (Google)"]
+      framework: "ChatGPT, Codex and Gemini"
+      tool_setup: >-
+        GPT found Proposition 7.1, and a separate ChatGPT chat wrote a second translation of the statements
+        (Mixing/SecondReading.lean), which is proved too. GPT and Gemini each reviewed the written proofs of all theorems.
+  spend_usd: "subscription-based"
+  notes: >-
+    Zackary Loevseth designed the AI orchestration, including the instructions and verification steps used
+    throughout the research.
+
+fidelity:
+  divergences: >-
+    (1) The paper writes the right sides of Theorems 1.4 and 1.6 and the constants of Corollary 1.8 as maxima
+    over 0 < p <= 1/2. In Lean they are suprema (peak). For the five of Theorems 1.4 and 1.6 the library also proves that they are attained
+    (Mixing.peak_profiles). (2) Suprema and infima of real numbers in Lean are 0 for sets that are not
+    bounded. This does not make a statement empty: in Theorem 1.1 and Corollary 1.3 the
+    suprema are stated as least upper bounds (IsLUB), and best constants as least elements (IsLeast). (3) A mixing time is defined as an infimum,
+    and it is stated that it is a minimum. (4) In the paper Kemeny's constant is the mean time from a fixed state to
+    a random one. The Lean definition takes the mean over the first state too, and kemeny_identity says that both
+    agree for every fixed state. (5) The hitting times are integrals over the paths with values in [0, infinity], turned into real numbers. They are
+    finite for irreducible chains, which the library proves. (6) The transition probabilities are defined as exp(tQ) as in the
+    paper, and transition_law says that they are those of the process. (7) A rate q(x, x) is allowed and has no effect. (8) After
+    Theorem 1.6 the paper adds that for Theorem 1.5 and the first bound of Theorem 1.6 the extremal chain has two states of equal mass. This is in
+    the library (Mixing.equality_two), not in the compared statement. (9) In Proposition 7.1 the lower bound for the supremum
+    is stated as: some chain comes closer to it than any given eta > 0. (10) Theorem 1.7 is stated with the parameter 1 on the right side, as in the
+    paper. No other difference is known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic)"
+  notes: >-
+    Claude compared the Lean statements with those of the paper. No person has compared the Lean code with the paper line by line. The author has
+    read the paper, not the Lean proofs.
+
+alignment:
+  namespace: "MixingHitting"
+  statements:
+    - source: "Section 1: P_t = exp(tQ) is the law of the chain at time t"
+      lean: "MixingHitting.transition_law"
+      module: "Solution"
+      status: "proved"
+      note: "Checks the definitions: exp(tQ) agrees with the process built from jumps and waiting times."
+    - source: "Section 1: Kemeny's constant does not depend on the starting state"
+      lean: "MixingHitting.kemeny_identity"
+      module: "Solution"
+      status: "proved"
+      note: "The sum over y of pi(y) E_x H_y is C.tau for every x. This is the definition in the paper."
+    - source: "Theorem 1.1"
+      lean: "MixingHitting.theorem_1_1"
+      module: "Solution"
+      status: "proved"
+      note: "Both inequalities for every chain, and the suprema over all chains with n states for d, dbar and s."
+    - source: "Theorem 1.2"
+      lean: "MixingHitting.theorem_1_2"
+      module: "Solution"
+      status: "proved"
+      note: "For all chains and for chains with n states, for dbar and s, with ten decimals of t_4/4."
+    - source: "Corollary 1.3"
+      lean: "MixingHitting.corollary_1_3"
+      module: "Solution"
+      status: "proved"
+      note: "Both parts."
+    - source: "Formulas (1.5) for chains with two states"
+      lean: "MixingHitting.two_states"
+      module: "Solution"
+      status: "proved"
+      note: "Such a chain exists for every p and r, and all formulas hold for each of them."
+    - source: "Theorem 1.4"
+      lean: "MixingHitting.theorem_1_4"
+      module: "Solution"
+      status: "proved"
+      note: "All three bounds."
+    - source: "Theorem 1.5"
+      lean: "MixingHitting.theorem_1_5"
+      module: "Solution"
+      status: "proved"
+      note: "The same statement."
+    - source: "Theorem 1.6"
+      lean: "MixingHitting.theorem_1_6"
+      module: "Solution"
+      status: "proved"
+      note: "All three bounds."
+    - source: "Section 1, after Theorem 1.6: every bound is an equality for a chain with two states"
+      lean: "MixingHitting.bounds_attained"
+      module: "Solution"
+      status: "proved"
+      note: "For every value of the parameter and every time in the range of the bound."
+    - source: "Theorem 1.7"
+      lean: "MixingHitting.theorem_1_7"
+      module: "Solution"
+      status: "proved"
+      note: "All five parts."
+    - source: "Corollary 1.8"
+      lean: "MixingHitting.corollary_1_8"
+      module: "Solution"
+      status: "proved"
+      note: "For every level in the three ranges. The decimals for the level 1/4 are not included."
+    - source: "Proposition 7.1"
+      lean: "MixingHitting.proposition_7_1"
+      module: "Solution"
+      status: "proved"
+      note: "Both bounds."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. The script scripts/verify-comparator.sh comes from the Palomar template. No code was
+  taken from the independent formalizations; they were found when the proofs here were finished.
