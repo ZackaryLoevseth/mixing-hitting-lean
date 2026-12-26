@@ -1,4 +1,8 @@
-import Mixing.Normalize
+module
+
+public import Mixing.Normalize
+
+@[expose] public section
 
 noncomputable section
 open Finset MeasureTheory

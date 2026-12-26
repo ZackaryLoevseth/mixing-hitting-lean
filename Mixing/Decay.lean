@@ -1,4 +1,9 @@
-import Mixing.Green
+module
+
+public import Mixing.Green
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

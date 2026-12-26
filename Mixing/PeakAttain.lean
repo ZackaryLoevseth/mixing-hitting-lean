@@ -1,4 +1,9 @@
-import Mixing.PairDistance
+module
+
+public import Mixing.PairDistance
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 

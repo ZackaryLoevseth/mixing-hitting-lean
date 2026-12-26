@@ -1,5 +1,10 @@
-import Mixing.Numerical
-import Mixing.OptimalTau
+module
+
+public import Mixing.Numerical
+public import Mixing.OptimalTau
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 

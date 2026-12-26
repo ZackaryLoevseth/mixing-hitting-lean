@@ -1,4 +1,9 @@
-import Mixing.LadderLimit
+module
+
+public import Mixing.LadderLimit
+
+@[expose] public section
+
 noncomputable section
 open Finset Filter
 open scoped Topology

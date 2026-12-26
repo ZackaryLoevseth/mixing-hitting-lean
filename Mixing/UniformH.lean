@@ -1,4 +1,9 @@
-import Mixing.Select
+module
+
+public import Mixing.Select
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

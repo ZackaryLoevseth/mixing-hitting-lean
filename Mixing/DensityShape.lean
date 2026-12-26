@@ -1,4 +1,9 @@
-import Mixing.OptimalPair
+module
+
+public import Mixing.OptimalPair
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Mixing.AHT

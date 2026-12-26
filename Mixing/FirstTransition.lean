@@ -1,4 +1,9 @@
-import Mixing.Below
+module
+
+public import Mixing.Below
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory
 open scoped ENNReal

@@ -1,4 +1,9 @@
-import Mixing.BridgeWitness
+module
+
+public import Mixing.BridgeWitness
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing.Bridge
 open SecondReading (Distance Scale TimeFactor FixedTimeFactor ThresholdFactor)

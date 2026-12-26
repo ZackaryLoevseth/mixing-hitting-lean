@@ -1,5 +1,10 @@
-import Mixing.DistanceDecay
-import Mixing.Levels
+module
+
+public import Mixing.DistanceDecay
+public import Mixing.Levels
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

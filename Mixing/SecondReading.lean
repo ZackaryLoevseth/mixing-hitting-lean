@@ -1,5 +1,7 @@
-import Coal.Finite
-import Coal.Voter
+module
+
+public import Coal.Finite
+public import Coal.Voter
 
 /-!
 The statements of the paper, second translation, written independently of the first.
@@ -7,6 +9,8 @@ Indices of eigenvalues are zero-based: `eigenvalue C 1` is the paper's lambda_2.
 All hitting parameters use the actual process in Coal, not first-step solutions.
 `Agree.lean` proves that the first translation implies this one.
 -/
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Finset
 open scoped ENNReal Matrix

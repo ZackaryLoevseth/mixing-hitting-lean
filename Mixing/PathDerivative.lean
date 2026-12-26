@@ -1,4 +1,9 @@
-import Mixing.PathModes
+module
+
+public import Mixing.PathModes
+
+@[expose] public section
+
 noncomputable section
 open Filter
 open scoped Topology

@@ -1,4 +1,9 @@
-import Mixing.PathTimes
+module
+
+public import Mixing.PathTimes
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

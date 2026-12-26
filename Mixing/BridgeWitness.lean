@@ -1,4 +1,9 @@
-import Mixing.BridgeHit
+module
+
+public import Mixing.BridgeHit
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing.Bridge
 

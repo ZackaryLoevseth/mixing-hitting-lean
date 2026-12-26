@@ -1,4 +1,9 @@
-import Mixing.RelabelTimes
+module
+
+public import Mixing.RelabelTimes
+
+@[expose] public section
+
 noncomputable section
 open Matrix Finset
 namespace Mixing.Bridge

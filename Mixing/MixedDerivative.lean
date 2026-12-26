@@ -1,4 +1,9 @@
-import Mixing.MixedFormula
+module
+
+public import Mixing.MixedFormula
+
+@[expose] public section
+
 noncomputable section
 open Filter
 open scoped Topology

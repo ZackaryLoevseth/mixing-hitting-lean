@@ -1,4 +1,9 @@
-import Mixing.ExcludeTriple
+module
+
+public import Mixing.ExcludeTriple
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Mixing.AHT

@@ -1,4 +1,9 @@
-import Mixing.BlockLaw
+module
+
+public import Mixing.BlockLaw
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory Filter
 open scoped Topology

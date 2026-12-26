@@ -1,4 +1,9 @@
-import Mixing.UniformT
+module
+
+public import Mixing.UniformT
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

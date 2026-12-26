@@ -1,4 +1,9 @@
-import Mixing.Hitting
+module
+
+public import Mixing.Hitting
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

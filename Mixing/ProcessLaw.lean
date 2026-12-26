@@ -1,5 +1,10 @@
-import Mixing.JumpAverage
-import Mixing.Relabel
+module
+
+public import Mixing.JumpAverage
+public import Mixing.Relabel
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal Topology

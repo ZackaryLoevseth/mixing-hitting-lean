@@ -1,5 +1,10 @@
-import Mixing.HitMoment
-import Mixing.HitFinish
+module
+
+public import Mixing.HitMoment
+public import Mixing.HitFinish
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

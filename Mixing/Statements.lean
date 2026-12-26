@@ -1,8 +1,13 @@
-import Mathlib
-import Coal.Finite
-import Coal.Commute
+module
+
+public import Mathlib
+public import Coal.Finite
+public import Coal.Commute
 
 /-! The statements of the paper, first translation. All time and distance bounds are real. -/
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory Matrix
 namespace Mixing
@@ -38,12 +43,9 @@ def B : Matrix C.V C.V ℝ := Matrix.of fun x y =>
 /-- Type witness required by the ordered Hermitian eigenvalue API. -/
 theorem B_hermitian : C.B.IsHermitian := by
   ext x y
-  simp only [B, conjTranspose_apply, of_apply, star_trivial]
-  by_cases h : x = y
-  · subst y
-    rfl
-  · simp only [Q, of_apply, if_neg h, if_neg (Ne.symm h), sub_zero, pi]
-    rw [C.R.rev y x, mul_comm (Real.sqrt (C.R.pi y))]
+  rcases eq_or_ne x y with rfl | h
+  · rfl
+  · simp [B, Q, h, h.symm, C.R.rev y x, mul_comm]
 
 /-- λ₁,...,λₙ in nondecreasing order with multiplicity. Index 0 is λ₁. -/
 def lam (i : Fin C.n) : ℝ := C.B_hermitian.eigenvalues₀ i.rev

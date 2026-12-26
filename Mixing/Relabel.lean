@@ -1,5 +1,10 @@
-import Mixing.Corollary
-import Mixing.SecondReading
+module
+
+public import Mixing.Corollary
+public import Mixing.SecondReading
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix
 namespace Mixing.Bridge

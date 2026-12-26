@@ -1,5 +1,10 @@
-import Mixing.Universal
-import Mixing.BestTime
+module
+
+public import Mixing.Universal
+public import Mixing.BestTime
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

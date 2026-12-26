@@ -1,5 +1,10 @@
-import Mixing.Tests
-import Mixing.CommuteScalar
+module
+
+public import Mixing.Tests
+public import Mixing.CommuteScalar
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

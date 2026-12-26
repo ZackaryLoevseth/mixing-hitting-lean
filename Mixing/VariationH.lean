@@ -1,4 +1,9 @@
-import Mixing.HitSquare
+module
+
+public import Mixing.HitSquare
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 

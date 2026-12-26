@@ -1,4 +1,9 @@
-import Mixing.Weights
+module
+
+public import Mixing.Weights
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

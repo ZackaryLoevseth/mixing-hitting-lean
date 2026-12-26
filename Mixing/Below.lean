@@ -1,4 +1,9 @@
-import Mixing.Thresholds
+module
+
+public import Mixing.Thresholds
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing

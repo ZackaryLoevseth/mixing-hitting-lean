@@ -1,4 +1,9 @@
-import Mixing.Quadratic
+module
+
+public import Mixing.Quadratic
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 

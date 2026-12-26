@@ -1,4 +1,9 @@
-import Mixing.Certificates
+module
+
+public import Mixing.Certificates
+
+@[expose] public section
+
 noncomputable section
 open Finset Set
 namespace Mixing

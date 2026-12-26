@@ -1,4 +1,9 @@
-import Mixing.OrderedRoots
+module
+
+public import Mixing.OrderedRoots
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing.Bridge
 

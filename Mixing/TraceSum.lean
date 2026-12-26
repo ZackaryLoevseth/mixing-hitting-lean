@@ -1,4 +1,9 @@
-import Mixing.SpectralBound
+module
+
+public import Mixing.SpectralBound
+
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Mixing.Chain

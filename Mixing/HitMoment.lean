@@ -1,4 +1,9 @@
-import Mixing.HitScalar
+module
+
+public import Mixing.HitScalar
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

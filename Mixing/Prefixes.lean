@@ -1,5 +1,10 @@
-import Mixing.Quantile
-import Mixing.MicchelliWilloughby
+module
+
+public import Mixing.Quantile
+public import Mixing.MicchelliWilloughby
+
+@[expose] public section
+
 noncomputable section
 open Matrix Finset Polynomial
 namespace Mixing.Chain

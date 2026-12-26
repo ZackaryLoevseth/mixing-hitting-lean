@@ -1,4 +1,9 @@
-import Mixing.Dbar
+module
+
+public import Mixing.Dbar
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

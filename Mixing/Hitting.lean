@@ -1,4 +1,9 @@
-import Mixing.Statements
+module
+
+public import Mixing.Statements
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

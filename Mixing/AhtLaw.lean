@@ -1,4 +1,8 @@
-import Mixing.TraceSum
+module
+
+public import Mixing.TraceSum
+
+@[expose] public section
 
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory

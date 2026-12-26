@@ -1,4 +1,9 @@
-import Mixing.UniformM
+module
+
+public import Mixing.UniformM
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.Chain

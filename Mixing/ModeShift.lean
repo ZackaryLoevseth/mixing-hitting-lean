@@ -1,4 +1,9 @@
-import Mixing.DensityShape
+module
+
+public import Mixing.DensityShape
+
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Mixing.AHT

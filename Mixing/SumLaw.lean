@@ -1,4 +1,9 @@
-import Mixing.Kemeny
+module
+
+public import Mixing.Kemeny
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset
 namespace Mixing

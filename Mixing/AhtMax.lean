@@ -1,4 +1,8 @@
-import Mixing.AhtLaw
+module
+
+public import Mixing.AhtLaw
+
+@[expose] public section
 
 noncomputable section
 open Finset MeasureTheory ProbabilityTheory Filter

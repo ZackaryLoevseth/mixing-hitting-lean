@@ -1,4 +1,9 @@
-import Mixing.PathPeaks
+module
+
+public import Mixing.PathPeaks
+
+@[expose] public section
+
 noncomputable section
 namespace Mixing
 open PathData

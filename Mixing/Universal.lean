@@ -1,5 +1,10 @@
-import Mixing.Median
-import Mixing.RootRegime
+module
+
+public import Mixing.Median
+public import Mixing.RootRegime
+
+@[expose] public section
+
 noncomputable section
 open Filter
 open scoped Topology

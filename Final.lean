@@ -1,7 +1,11 @@
-import Mixing
+module
+
+public import Mixing
 
 /-! Every statement of the paper in both Lean translations, each closed by its proof, and the axioms the proofs rest on.
 Run `lake env lean Final.lean` after `lake build`. The output has to be `logs/axioms.txt`. -/
+
+@[expose] public section
 
 namespace Final
 

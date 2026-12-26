@@ -1,4 +1,9 @@
-import Mixing.DistanceOrder
+module
+
+public import Mixing.DistanceOrder
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix
 namespace Mixing
