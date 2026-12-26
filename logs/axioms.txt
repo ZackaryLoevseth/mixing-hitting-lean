@@ -5,7 +5,7 @@
       ∀ {θ : Fin (Fintype.card V) → ℝ},
         Monotone θ →
           A.charpoly = ∏ i, (Polynomial.X - Polynomial.C (θ i)) →
-            ∀ (k : ℕ) (hk : k ≤ Fintype.card V) (x y : V), 0 ≤ (List.ofFn fun i ↦ A - θ (Fin.castLE hk i) • 1).prod x y
+            ∀ (k : ℕ) (hk : k ≤ Fintype.card V) (x y : V), 0 ≤ (List.ofFn fun i => A - θ (Fin.castLE hk i) • 1).prod x y
 Mixing.AHT.abbe_huang_telatar : ∀ (s : Finset ℕ) (a : ℕ → ℝ),
   (∀ i ∈ s, 0 ≤ a i) →
     ∑ i ∈ s, a i = 1 →
