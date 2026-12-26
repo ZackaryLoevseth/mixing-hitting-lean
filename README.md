@@ -106,6 +106,7 @@ Everything else is proof. The folder `Coal` has the part that is needed here of 
 - GitHub builds everything from a fresh copy at every change (Actions, "Build").
 - `lake comparator` compared `Solution.lean` with `Challenge.lean`. Lean's kernel and two independent checkers, nanoda and con-ron, accepted the proofs with only the three standard axioms allowed: `logs/comparator.txt`.
 - As a control, the same check refused copies of `Challenge.lean` with one changed constant, hypothesis or definition each, and a proof that doesn't fit its statement: `logs/controls.txt`.
+- Google's Gemini compared the definitions and statements of `Challenge.lean` and `formalization.yaml` with the paper, in a copy with two deliberate errors. It found both and no other.
 - `Final.lean` prints the axioms behind 36 theorems, among them all twelve statements in both translations: `logs/axioms.txt`.
 - The sources have no `sorry`, no new axioms, no `native_decide`, no unsafe code and no options that switch checks off.
 

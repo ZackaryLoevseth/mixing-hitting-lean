@@ -23,13 +23,15 @@ project:
     For Kemeny's constant the suprema of d(x tau_0), dbar(x tau_0) and s(x tau_0) over all chains with n
     states are equal to the largest of the probabilities P(G_k > kx), 1 <= k <= n - 1, where G_k is a
     sum of k independent exponential variables with mean 1. So the best constant between the variation
-    threshold of Aldous and Fill and Kemeny's constant is t_4/4 = 1.087998171..., where P(G_4 > t_4) =
+    threshold of Aldous and Fill and Kemeny's constant is t_4/4 = 1.0879981719..., where P(G_4 > t_4) =
     1/e. The first public proof of this part known to the author is by A. Vazquez Velasco (22 December
     2026); the proof here was found without knowledge of that one.
 
-    The statements are about the random process itself: it has explicit jump chains and exponential
-    waiting times, hitting times are those of its paths, and it is proved that exp(tQ) gives its law at
-    time t. They are the numbered results of the paper in the folder paper/.
+    The random process is built explicitly, from its jumps and exponential waiting times, and the hitting
+    times are those of its paths. The distances are defined with the matrix exp(tQ), and it is proved that
+    this matrix gives the law of the process at time t. The compared statements are the theorems and
+    corollaries in the introduction of the paper in the folder paper/, for continuous time, its
+    Proposition 7.1, and two checks of the definitions.
   authors:
     - "Zackary Loevseth"
   responsible_maintainers:
@@ -137,8 +139,8 @@ sources:
     location: "Ann. Inst. Henri Poincaré Probab. Stat. 58(3) (2022), 1650-1668, Theorem 1"
     relationship: background
     note: >-
-      Bounds the uniform distance by M and the spectral gap. The bound of Theorem 1.4 with M for t >= M,
-      and the bound of Theorem 1.6 with M, follow from it.
+      Bounds the uniform distance by M and the spectral gap. Since the spectral gap is at least 1/M, the
+      bound of Theorem 1.4 with M for t >= M, and the bound of Theorem 1.6 with M, follow from it.
   - title: "Metric Poincaré type inequalities and lower bounds on the infimum of the spectrum for graphs"
     authors:
       - "Daniel Lenz"
@@ -214,9 +216,9 @@ automation:
         (Mixing/Definitions.lean, Mixing/Statements.lean) and all proofs in Mixing, except the theorem
         of Micchelli and Willoughby.
       cost:
-        wall_time: "about one day, 25 and 26 December 2026"
+        wall_time: "less than one day, 25 December 2026"
         spend_usd: "subscription-based"
-        hardware: "a laptop with 16 GB of memory"
+        hardware: "a Mac with 16 GB of memory"
     - method: agent
       models: ["Claude Opus 5.6 (Anthropic)"]
       framework: "Claude Code"
@@ -225,7 +227,7 @@ automation:
         Challenge.lean and Solution.lean and the documentation, and compared the statements with the
         paper. It also found the results of the paper and their proofs, except Proposition 7.1.
       cost:
-        wall_time: "about two days, 25 and 26 December 2026"
+        wall_time: "about five days, 22 to 26 December 2026, most of them for the library Coal"
         spend_usd: "subscription-based"
         hardware: "cloud container with 4 CPU cores, no GPU"
     - method: agent
@@ -234,7 +236,7 @@ automation:
       tool_setup: >-
         GPT found Proposition 7.1, and a separate ChatGPT chat wrote a second translation of the
         statements (Mixing/SecondReading.lean), which is proved too. GPT and Gemini each reviewed the
-        written proofs of all theorems.
+        written proofs of all theorems, and Gemini also Challenge.lean and this description.
   spend_usd: "subscription-based"
   notes: >-
     Zackary Loevseth designed the AI orchestration, including the instructions and verification steps
@@ -242,31 +244,34 @@ automation:
 
 fidelity:
   divergences: >-
-    (1) The paper writes the right sides of Theorems 1.4 and 1.6 and the constants of Corollary 1.8 as
-    maxima over 0 < p <= 1/2. In Lean they are suprema (peak). For the five of Theorems 1.4 and 1.6 the
-    library also proves that they are attained (Mixing.peak_profiles). (2) Suprema and infima of real
-    numbers in Lean are 0 for sets that are not bounded. This does not make a statement empty: in
-    Theorem 1.1 and Corollary 1.3 the suprema are stated as least upper bounds (IsLUB), and best
-    constants as least elements (IsLeast). (3) A mixing time is defined as an infimum, and it is stated
-    that it is a minimum. (4) In the paper Kemeny's constant is the mean time from a fixed state to a
-    random one. The Lean definition takes the mean over the first state too, and kemeny_identity says
-    that both agree for every fixed state. (5) The hitting times are integrals over the paths with
-    values in [0, infinity], turned into real numbers. They are finite for irreducible chains, which the
-    library proves. (6) The transition probabilities are defined as exp(tQ) as in the paper, and
-    transition_law says that they are those of the process. (7) A rate q(x, x) is allowed and has no
-    effect. (8) After Theorem 1.6 the paper adds that for Theorem 1.5 and the first bound of Theorem 1.6
-    the extremal chain has two states of equal mass. This is in the library (Mixing.equality_two), not
-    in the compared statement. (9) In Proposition 7.1 the lower bound for the supremum is stated as:
-    some chain comes closer to it than any given eta > 0. (10) Theorem 1.7 is stated with the parameter
-    1 on the right side, as in the paper. No other difference is known.
+    (1) The paper writes the right sides of Theorems 1.4 and 1.6, the bounds for d in Theorem 1.7 and the
+    constants of Corollary 1.8 as maxima over 0 < p <= 1/2. In Lean they are suprema (peak). For the five
+    of Theorems 1.4 and 1.6 the library also proves that they are attained (Mixing.peak_profiles). (2)
+    Suprema and infima of real numbers in Lean are 0 for sets that are not bounded. This does not make a
+    statement empty: in Theorem 1.1 and Corollary 1.3 the suprema are stated as least upper bounds
+    (IsLUB), and best constants as least elements (IsLeast). (3) A mixing time is defined as an infimum,
+    and it is stated that it is a minimum. (4) In the paper Kemeny's constant is the mean time from a
+    fixed state to a random one. The Lean definition takes the mean over the first state too, and
+    kemeny_identity says that both agree for every fixed state. (5) The hitting times are integrals over
+    the paths with values in [0, infinity], turned into real numbers. They are finite for irreducible
+    chains, which the library proves. (6) The transition probabilities are defined as exp(tQ) as in the
+    paper, and transition_law says that they are those of the process. (7) A rate q(x, x) is allowed and
+    has no effect. (8) After Theorem 1.6 the paper adds that for Theorem 1.5 and the first bound of
+    Theorem 1.6 the extremal chain has two states of equal mass. This is in the library
+    (Mixing.equality_two), not in the compared statement. (9) In Proposition 7.1 the lower bound L for the
+    supremum of s(xT) is stated as: for every eta > 0 some chain has s(xT) > L - eta. (10) Theorem 1.7 is
+    stated with the parameter 1 on the right side, as in the paper. No other difference is known.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude (Anthropic)"
+    - "Gemini (Google)"
   notes: >-
-    Claude compared the Lean statements with those of the paper. No person has compared the Lean code
-    with the paper line by line. The author has read the paper, not the Lean proofs.
+    Claude and Gemini compared the definitions and statements of Challenge.lean and this description with
+    the paper. The copy that Gemini was given had two deliberate errors. It found both and no other. No
+    person has compared the Lean code with the paper line by line. The author has read the paper, not the
+    Lean proofs.
 
 alignment:
   namespace: "MixingHitting"
