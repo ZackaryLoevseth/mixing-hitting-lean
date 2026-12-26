@@ -1,6 +1,6 @@
 module
 
-public import Coal.Definitions
+public import Coal.Reversible
 
 /-!
 # The chains of the paper, their distances from equilibrium and their parameters

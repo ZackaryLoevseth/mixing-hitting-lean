@@ -12,23 +12,24 @@ project:
     stationary start, the largest mean commute time T, and Kemeny's constant tau_0, the mean time to hit
     a random state drawn from the stationary law.
 
-    For M, h and T the chains with two states are extremal: d(t) is at most its largest value for chains with two states
-    and the same parameter from the times M/2, (sqrt(5) - 2)h and (2 - sqrt(2))T/4 on, s(t) is at most
-    exp(-4t/T) from T/4 on, dbar(t) is at most exp(-4t/T) from T/8 on, and u(t) satisfies the
-    corresponding bounds for every t > 0. Each of these bounds is attained by a chain with two states, and the bounds for d, dbar
-    and s fail before those times for chains with three states. This gives the best constants for the total
-    variation mixing time in terms of M, h and T for every small enough level.
+    For M, h and T the chains with two states are extremal: d(t) is at most its largest value for chains
+    with two states and the same parameter from the times M/2, (sqrt(5) - 2)h and (2 - sqrt(2))T/4 on,
+    s(t) is at most exp(-4t/T) from T/4 on, dbar(t) is at most exp(-4t/T) from T/8 on, and u(t)
+    satisfies the corresponding bounds for every t > 0. Each of these bounds is attained by a chain with
+    two states, and the bounds for d, dbar and s fail before those times for chains with three states.
+    This gives the best constants for the total variation mixing time in terms of M, h and T for every
+    small enough level.
 
     For Kemeny's constant the suprema of d(x tau_0), dbar(x tau_0) and s(x tau_0) over all chains with n
-    states are equal to the largest of the probabilities P(G_k > kx), 1 <= k <= n - 1, where G_k is a sum of k
-    independent exponential variables with mean 1. So the best constant between the variation threshold
-    of Aldous and Fill and Kemeny's constant is t_4/4 = 1.087998171..., where P(G_4 > t_4) = 1/e. The first
-    public proof of this part known to the author is by A. Vazquez Velasco (22 December 2026); the proof here was found
-    without knowledge of that one.
+    states are equal to the largest of the probabilities P(G_k > kx), 1 <= k <= n - 1, where G_k is a
+    sum of k independent exponential variables with mean 1. So the best constant between the variation
+    threshold of Aldous and Fill and Kemeny's constant is t_4/4 = 1.087998171..., where P(G_4 > t_4) =
+    1/e. The first public proof of this part known to the author is by A. Vazquez Velasco (22 December
+    2026); the proof here was found without knowledge of that one.
 
-    The statements are about the random process itself: it has explicit jump chains and exponential waiting times,
-    hitting times are those of its paths, and it is proved that exp(tQ) gives its law at time t. They are
-    the numbered results of the paper in the folder paper/.
+    The statements are about the random process itself: it has explicit jump chains and exponential
+    waiting times, hitting times are those of its paths, and it is proved that exp(tQ) gives its law at
+    time t. They are the numbered results of the paper in the folder paper/.
   authors:
     - "Zackary Loevseth"
   responsible_maintainers:
@@ -83,7 +84,7 @@ sources:
     location: "World Research State, 12 December 2026"
     relationship: background
     note: >-
-      Has a counterexample with three states to the same question. The best constant is left open.
+      Also answers this question with no, by a chain with three states. The best constant is left open.
   - title: "Reversible Markov Chains and Random Walks on Graphs"
     authors:
       - "David Aldous"
@@ -93,8 +94,8 @@ sources:
     location: "Unfinished monograph, recompiled version of 2014, Lemma 4.15 and Open Problem 4.48(a)"
     relationship: background
     note: >-
-      Proves that the variation threshold is at most 66 times Kemeny's constant, and asks whether it is at
-      most Kemeny's constant.
+      Proves that the variation threshold is at most 66 times Kemeny's constant, and asks whether it is
+      at most Kemeny's constant.
   - title: "General mixing time bounds for finite Markov chains via the absolute spectral gap"
     authors:
       - "Daniel Jerison"
@@ -126,8 +127,8 @@ sources:
     location: "Linear Algebra Appl. 23 (1979), 141-156, Theorem 3.2"
     relationship: background
     note: >-
-      The theorem on symmetric matrices behind the first inequality of Theorem 1.1. The library proves it
-      (MicchelliWilloughby.micchelli_willoughby), but it is not one of the compared statements.
+      The theorem on symmetric matrices behind the first inequality of Theorem 1.1. The library proves
+      it (MicchelliWilloughby.micchelli_willoughby), but it is not one of the compared statements.
   - title: "Some inequalities for reversible Markov chains and branching random walks via spectral optimization"
     authors:
       - "Jonathan Hermon"
@@ -148,8 +149,8 @@ sources:
     location: "arXiv:1801.09279, version 2, 2026, Theorem 3.6"
     relationship: background
     note: >-
-      Proves that the spectral gap is at least 4/T, for the resistance metric. The proofs for h and T use
-      this bound, and the library proves it (Mixing.lemma_5_1).
+      Proves that the spectral gap is at least 4/T, for the resistance metric. The proofs for h and T
+      use this bound, and the library proves it (Mixing.lemma_5_1).
   - title: "Markov Chains and Mixing Times"
     authors:
       - "David A. Levin"
@@ -159,17 +160,18 @@ sources:
     location: "Second edition, American Mathematical Society, 2017, Theorem 10.22 and Remark 10.23"
     relationship: background
     note: >-
-      Bounds of the same kind for lazy reversible chains in discrete time. At the level 1/4 the mixing time
-      is at most 2M + 1 for total variation and 4M + 1 for the uniform distance.
+      Bounds of the same kind for lazy reversible chains in discrete time. At the level 1/4 the mixing
+      time is at most 2M + 1 for total variation and 4M + 1 for the uniform distance.
 
 related_formalizations:
   - id: "https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Probability/MarkovChain/MeanHittingTime/Mixing.lean"
     relationship: independent
     note: >-
       Proves the bound 2M + 1 of Levin and Peres for the total variation mixing time of lazy reversible
-      chains in discrete time at the level 1/4, and a bound of this kind for every level. These constants
-      are not best possible. Other files of Tau Ceti have the eigenvalue formula for Kemeny's constant, a
-      lower bound for the spectral gap by the largest mean hitting time, and the commute time identity.
+      chains in discrete time at the level 1/4, and a bound of this kind for every level. These
+      constants are not best possible. Other files of Tau Ceti have the eigenvalue formula for Kemeny's
+      constant, a lower bound for the spectral gap by the largest mean hitting time, and the commute
+      time identity.
   - id: "https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Probability/MarkovChain/HittingTimeMixing.lean"
     relationship: independent
     note: >-
@@ -190,14 +192,14 @@ status:
   scope: >-
     Formalized, with the numbers of the paper: Theorems 1.1, 1.2, 1.4, 1.5, 1.6 and 1.7, Corollaries 1.3
     and 1.8, Proposition 7.1, the formulas (1.5) for chains with two states, and the statement after
-    Theorem 1.6 that every bound is attained. Two more statements check the definitions: exp(tQ) gives the
-    law of the chain at time t, and Kemeny's constant is the mean time from any fixed state to a random
-    one. The lemmas of the paper, except Lemma 4.1, and Proposition 2.2 are theorems of the library, not
-    compared statements. Not formalized: the results in discrete time (Remark 1.11 and the end of Section 6); that the suprema in
-    Theorem 1.1 are in general not attained; Lemma 4.1, which the Lean proofs do not need; the explicit
-    forms of the bounds after Theorem 1.4; what Table 1 adds to the theorems; the other remarks; and all
-    decimals except 1.0879981719 < t_4/4 < 1.0879981720. Infinite chains and chains that are not
-    reversible are not treated.
+    Theorem 1.6 that every bound is attained. Two more statements check the definitions: exp(tQ) gives
+    the law of the chain at time t, and Kemeny's constant is the mean time from any fixed state to a
+    random one. The lemmas of the paper, except Lemma 4.1, and Proposition 2.2 are theorems of the
+    library, not compared statements. Not formalized: the results in discrete time (Remark 1.11 and the
+    end of Section 6); that the suprema in Theorem 1.1 are in general not attained; Lemma 4.1, which the
+    Lean proofs do not need; the explicit forms of the bounds after Theorem 1.4; what Table 1 adds to
+    the theorems; the other remarks; and all decimals except 1.0879981719 < t_4/4 < 1.0879981720.
+    Infinite chains and chains that are not reversible are not treated.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -208,8 +210,9 @@ automation:
       models: ["gpt-6.3-astra (OpenAI)"]
       framework: "Codex"
       tool_setup: >-
-        Codex wrote the definitions and the first translation of the statements (Mixing/Definitions.lean, Mixing/Statements.lean) and all proofs in Mixing, except the
-        theorem of Micchelli and Willoughby.
+        Codex wrote the definitions and the first translation of the statements
+        (Mixing/Definitions.lean, Mixing/Statements.lean) and all proofs in Mixing, except the theorem
+        of Micchelli and Willoughby.
       cost:
         wall_time: "about one day, 25 and 26 December 2026"
         spend_usd: "subscription-based"
@@ -218,8 +221,9 @@ automation:
       models: ["Claude Opus 5.6 (Anthropic)"]
       framework: "Claude Code"
       tool_setup: >-
-        Claude wrote the library Coal, the proof of the theorem of Micchelli and Willoughby, Challenge.lean and Solution.lean and the documentation,
-        and compared the statements with the paper. It also found the results of the paper and their proofs, except Proposition 7.1.
+        Claude wrote the library Coal, the proof of the theorem of Micchelli and Willoughby,
+        Challenge.lean and Solution.lean and the documentation, and compared the statements with the
+        paper. It also found the results of the paper and their proofs, except Proposition 7.1.
       cost:
         wall_time: "about two days, 25 and 26 December 2026"
         spend_usd: "subscription-based"
@@ -228,37 +232,41 @@ automation:
       models: ["GPT (OpenAI)", "Gemini (Google)"]
       framework: "ChatGPT, Codex and Gemini"
       tool_setup: >-
-        GPT found Proposition 7.1, and a separate ChatGPT chat wrote a second translation of the statements
-        (Mixing/SecondReading.lean), which is proved too. GPT and Gemini each reviewed the written proofs of all theorems.
+        GPT found Proposition 7.1, and a separate ChatGPT chat wrote a second translation of the
+        statements (Mixing/SecondReading.lean), which is proved too. GPT and Gemini each reviewed the
+        written proofs of all theorems.
   spend_usd: "subscription-based"
   notes: >-
-    Zackary Loevseth designed the AI orchestration, including the instructions and verification steps used
-    throughout the research.
+    Zackary Loevseth designed the AI orchestration, including the instructions and verification steps
+    used throughout the research.
 
 fidelity:
   divergences: >-
-    (1) The paper writes the right sides of Theorems 1.4 and 1.6 and the constants of Corollary 1.8 as maxima
-    over 0 < p <= 1/2. In Lean they are suprema (peak). For the five of Theorems 1.4 and 1.6 the library also proves that they are attained
-    (Mixing.peak_profiles). (2) Suprema and infima of real numbers in Lean are 0 for sets that are not
-    bounded. This does not make a statement empty: in Theorem 1.1 and Corollary 1.3 the
-    suprema are stated as least upper bounds (IsLUB), and best constants as least elements (IsLeast). (3) A mixing time is defined as an infimum,
-    and it is stated that it is a minimum. (4) In the paper Kemeny's constant is the mean time from a fixed state to
-    a random one. The Lean definition takes the mean over the first state too, and kemeny_identity says that both
-    agree for every fixed state. (5) The hitting times are integrals over the paths with values in [0, infinity], turned into real numbers. They are
-    finite for irreducible chains, which the library proves. (6) The transition probabilities are defined as exp(tQ) as in the
-    paper, and transition_law says that they are those of the process. (7) A rate q(x, x) is allowed and has no effect. (8) After
-    Theorem 1.6 the paper adds that for Theorem 1.5 and the first bound of Theorem 1.6 the extremal chain has two states of equal mass. This is in
-    the library (Mixing.equality_two), not in the compared statement. (9) In Proposition 7.1 the lower bound for the supremum
-    is stated as: some chain comes closer to it than any given eta > 0. (10) Theorem 1.7 is stated with the parameter 1 on the right side, as in the
-    paper. No other difference is known.
+    (1) The paper writes the right sides of Theorems 1.4 and 1.6 and the constants of Corollary 1.8 as
+    maxima over 0 < p <= 1/2. In Lean they are suprema (peak). For the five of Theorems 1.4 and 1.6 the
+    library also proves that they are attained (Mixing.peak_profiles). (2) Suprema and infima of real
+    numbers in Lean are 0 for sets that are not bounded. This does not make a statement empty: in
+    Theorem 1.1 and Corollary 1.3 the suprema are stated as least upper bounds (IsLUB), and best
+    constants as least elements (IsLeast). (3) A mixing time is defined as an infimum, and it is stated
+    that it is a minimum. (4) In the paper Kemeny's constant is the mean time from a fixed state to a
+    random one. The Lean definition takes the mean over the first state too, and kemeny_identity says
+    that both agree for every fixed state. (5) The hitting times are integrals over the paths with
+    values in [0, infinity], turned into real numbers. They are finite for irreducible chains, which the
+    library proves. (6) The transition probabilities are defined as exp(tQ) as in the paper, and
+    transition_law says that they are those of the process. (7) A rate q(x, x) is allowed and has no
+    effect. (8) After Theorem 1.6 the paper adds that for Theorem 1.5 and the first bound of Theorem 1.6
+    the extremal chain has two states of equal mass. This is in the library (Mixing.equality_two), not
+    in the compared statement. (9) In Proposition 7.1 the lower bound for the supremum is stated as:
+    some chain comes closer to it than any given eta > 0. (10) Theorem 1.7 is stated with the parameter
+    1 on the right side, as in the paper. No other difference is known.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude (Anthropic)"
   notes: >-
-    Claude compared the Lean statements with those of the paper. No person has compared the Lean code with the paper line by line. The author has
-    read the paper, not the Lean proofs.
+    Claude compared the Lean statements with those of the paper. No person has compared the Lean code
+    with the paper line by line. The author has read the paper, not the Lean proofs.
 
 alignment:
   namespace: "MixingHitting"
@@ -330,5 +338,5 @@ alignment:
       note: "Both bounds."
 
 acknowledgements: >-
-  Lean 4 and Mathlib. The script scripts/verify-comparator.sh comes from the Palomar template. No code was
-  taken from the independent formalizations; they were found when the proofs here were finished.
+  Lean 4 and Mathlib. The script scripts/verify-comparator.sh comes from the Palomar template. No code
+  was taken from the independent formalizations; they were found when the proofs here were finished.

@@ -79,7 +79,7 @@ A proof in Lean is only as good as the translation of the statement. So the stat
 
 To judge whether the Lean statements say what the paper says, `Challenge.lean` is enough. The rest of the statements is in these files:
 
-1. `Mixing/Statements.lean`: the statements as the library proves them, with the definitions of `Challenge.lean`, which are repeated in `Coal/Definitions.lean` and `Mixing/Definitions.lean`.
+1. `Mixing/Statements.lean`: the statements as the library proves them, with the definitions of `Challenge.lean`, which are repeated in `Coal/Definitions.lean` and `Mixing/Definitions.lean` (and one, `Rev.E`, in `Coal/Reversible.lean`).
 2. `Mixing/SecondReading.lean`, 337 lines: definitions and statements in the other translation.
 3. `Final.lean`: every statement in both translations, closed by its proof.
 
