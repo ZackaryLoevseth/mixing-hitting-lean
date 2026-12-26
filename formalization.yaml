@@ -40,7 +40,7 @@ project:
 
 classification:
   arxiv: [math.PR]
-  msc2020: [60J27, 60E15]
+  msc2020: ["60J27", "60E15"]
 
 sources:
   - title: "Best constants between mixing times and hitting times of reversible Markov chains"
